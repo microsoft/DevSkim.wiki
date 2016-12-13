@@ -5,31 +5,42 @@
 ```
 [
     {
-        "id": "DS126858",
-        "name": "Weak/Broken Hash Algorithm",
+        "id": "DS185832",
+        "name": "Banned C function detected (strcpy)",
         "active": true,
         "tags": [
-            "Cryptography.BannedHashAlgorithm"
+            "API.DangerousAPI.BannedFunction"
         ],
-        "severity": "critical",
-        "description": "A weak or broken hash algorithm was detected.",
-        "replacement": "Consider switching to use SHA-256 or SHA-512 instead.",
-        "rule_info": "https://github.com/microsoft/devskim/guidance/DS126858.md",
         "applies_to": [
-            "php"
+            "c",
+            "cpp",
+            "objective-c"
         ],
+        "severity": "important",
+        "description": "strcpy is frequently dangerous, as it will cause a buffer overflow if the source is larger than the destination.",
+        "replacement": "Use strcpy_s or strlcpy if possible. If no safe function is viable, strcpy/strncpy should be proceeded by conditional checks to verify tha that the source string will fit in the destination with a null termnator.",
+        "rule_info": "https://github.com/microsoft/devskim/guidance/DS185832.md",
         "patterns": [
             {
-                "pattern": "md5(",
-                "type": "string"
-            },
+                "pattern": "\\bstrcpy\\(([^,]+),([^,\\)]+)\\)",
+                "type": "regex",
+                "subtype": [
+                    "function-call"
+                ]
+            }
         ],
         "fix_it": [
             {
                 "type": "regex_substitute",
-                "name": "Change to SHA-256",
-                "search": "\\bmd5\\(([^\\)]+\\)",
-                "replace": "hash('sha256', $1)"
+                "name": "Change to strcpy_s (Recommended for VC++)",
+                "search": "\\bstrcpy\\(([^,]+),([^,\\)]+)\\)",
+                "replace": "strcpy_s(\\1, <size of \\1>, \\2)"
+            },
+            {
+                "type": "regex_substitute",
+                "name": "Change to strlcpy",
+                "search": "\\bstrcpy\\(([^,]+),([^,\\)]+)\\)",
+                "replace": "strlcpy(\\1, \\2, <size of \\1>)"
             }
         ]
     }

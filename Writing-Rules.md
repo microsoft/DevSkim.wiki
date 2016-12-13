@@ -16,7 +16,7 @@
         "replacement": "Consider switching to use SHA-256 or SHA-512 instead.",
         "rule_info": "https://github.com/microsoft/devskim/guidance/DS126858.md",
         "applies_to": [
-            "$PHP"
+            "php"
         ],
         "patterns": [
             {

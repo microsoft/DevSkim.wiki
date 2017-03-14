@@ -8,7 +8,7 @@ Rules in DevSkim are fairly simple, relative to other analysis engines.  The det
     {
         "id": "DS185832",
         "name": "Banned C function detected (strcpy)",
-        "active": true,
+        "disabled": false,
         "tags": [
             "API.DangerousAPI.BannedFunction"
         ],
@@ -32,13 +32,13 @@ Rules in DevSkim are fairly simple, relative to other analysis engines.  The det
         ],
         "fix_it": [
             {
-                "type": "regex_substitute",
+                "type": "regex-substitute",
                 "name": "Change to strcpy_s (Recommended for VC++)",
                 "search": "\\bstrcpy\\(([^,]+),([^,\\)]+)\\)",
                 "replace": "strcpy_s(\\1, <size of \\1>, \\2)"
             },
             {
-                "type": "regex_substitute",
+                "type": "regex-substitute",
                 "name": "Change to strlcpy",
                 "search": "\\bstrcpy\\(([^,]+),([^,\\)]+)\\)",
                 "replace": "strlcpy(\\1, \\2, <size of \\1>)"

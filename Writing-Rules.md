@@ -47,16 +47,19 @@ Rules in DevSkim are fairly simple, relative to other analysis engines.  The det
     }
 ]
 ```
+
 ### Explanation of Rule Key/Value pairs 
 Each key/value pair is listed below in the format of <name> {data type}, with details of the expected values
 
-####id {string}
-*example* "id" : "DS185832"
+#### id {string}
+
+*Example*: `"id" : "DS185832"`
 
 The id key **must** be a unique string (i.e. no other rule should have the same id).  The convention in the existing security rules is to present the ID in the form of "DS1XXXXX" where Xs are additional decimal numbers.  The idea with that format is that an organization could write custom security rules for themselves and label them "DS2XXXXX" and there would be no accidental collisions with the default rules.  Ostensibly if someone wanted to extend DevSkim beyond security specific rules they could increment the leading digit (e.g. "DS3XXXXX") for whatever area they are extending to. 
 
-####name {string}
-*example* "name": "Banned C function detected (strcpy)"
+#### name {string}
+
+*Example*: `"name": "Banned C function detected (strcpy)"`
 
 A short, human understandable identifier for the rule.  This does not need to be unique, for several rules might all be titled "Weak/Broken Hash Algorithm" and essentially do the same thing, but have different regular expressions based to find problems in different languages.  
 

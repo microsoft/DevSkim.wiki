@@ -36,4 +36,5 @@ The language names are based on the langID values in Visual Studio Code, which a
 * powershell
 * coffeescript
 * python
+* sql
 * plaintext

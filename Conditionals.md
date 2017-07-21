@@ -2,11 +2,17 @@ Some thoughts on writing conditions:
 
 ```
 "conditions": [ {
-	"type": "regex",
 	"value": {
 		"search-in": "finding-only" | "finding-region(-10,10)",
 			default = finding-region(0,0)
-		"pattern": "/noopener|noreferrer/",
+		"patterns": 
+		{
+			"pattern": "noreferrer|noopener",
+			"type": "regex",
+			"subtype": [
+			   "function-call"
+			]
+		} ,       
 			required
 		"case-sensitive": true|false,
 			default = true

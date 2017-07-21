@@ -3,7 +3,7 @@ Some thoughts on writing conditions:
 ```
 "conditions": [ {
 	"value": {
-		"search-in": "finding-only" | "finding-region(-10,10)",
+		"search_in": "finding-only" | "finding-region(-10,10)",
 			default = finding-region(0,0)
 		"pattern": 
 		{
@@ -14,9 +14,9 @@ Some thoughts on writing conditions:
 			]
 		} ,       
 			required
-		"case-sensitive": true|false,
+		"case_sensitive": true|false,
 			default = true
-		"negate-finding": true|false,
+		"negate_finding": true|false,
 			default = false
    }
 }

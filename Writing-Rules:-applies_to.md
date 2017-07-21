@@ -38,3 +38,9 @@ The language names are based on the langID values in Visual Studio Code, which a
 * python
 * sql
 * plaintext
+
+applies_to can also specify a specific file name, e.g. project.json, which constrains analysis to only files of that specific name, or a wildcard file extension, e.g. *.csproj, which constrains analysis to files that of that extension.  The wildcard file extension **should not** be used to identify a language (i.e. *.c shouldn't be used for a rule applying to C), but rather should be limited to file types that the IDE would not otherwise associate with a particular language.  
+
+`"applies_to": [
+            "project.json"
+        ]`  

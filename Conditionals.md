@@ -5,7 +5,7 @@ Some thoughts on writing conditions:
 	"value": {
 		"search-in": "finding-only" | "finding-region(-10,10)",
 			default = finding-region(0,0)
-		"patterns": 
+		"pattern": 
 		{
 			"pattern": "noreferrer|noopener",
 			"type": "regex",

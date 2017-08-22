@@ -71,3 +71,27 @@ best-practice and manual-review rules do not fire by default, but must be enable
 ### description
 Couple sentences/Paragraph describing the problem to help the dev understand the issue.  Should be just a summary, the longer details should go in the external guidance (pointed to in rule_info) 
 * Example: "description" : "strncpy is dangerous, as if the source contains 'n' or more characters, it will not null terminate the destination."
+
+### recommendation
+Couple sentences/Paragraph how to fix the issue.  If multiple fixits are present (I.e. more than one) should provide context for why a dev might choose one fixit over another
+* Example: "recommendation" : "Use SHA-256 or SHA-512 instead. SHA-512 is stronger, but is more CPU intensive and generates larger output"
+
+### rule_info
+The string name of a markdown file containing more info about the rule, e.g. DS101155.md.  This has changed from the preview version schema, which was the full URL to the markdown file on github.  Instead of providing the full URL, the base URL (e.g https://github.com/Microsoft/DevSkim/blob/master/guidance/ ) should be a setting that the user can control.  This will allow an organization to clone and customize the guidance, and point devskim at their own URL instead of always pointing to the general guidance on github.  Rules do not need unique rule_info.  For example, there may be separate rules to flag MD5 usage in various programming languages, but all pointing to the same rule info file to describe why MD5 is bad and what to replace it with.
+* Example: "rule_info" : "DS197800.md"
+
+### patterns
+Array of one or more Patterns \([see schema](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-Pattern-Object-Schema) \).  If *any* of the patterns in the array find a match then one of two things happens.  If a conditions array (see below) is provided, that is then processed for further logic to determine a rule match.  If it is not provided, the rule matches
+* Example: "patterns" : [ { "pattern" : "CC_(MD2|MD4|MD5|SHA1)","type" : "regex","scope" : "code"}]
+
+### conditions
+Optional Array of one or more Conditions \([see schema](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-Conditional-Object-Schema) \) used to further analyze the code after a pattern matches, for additional details that would signify a finding. If present conditions are invoked AFTER a pattern matches code, and while with a pattern (above) a hit from any item in the array constitutes a finding, ALL conditions in the array (if present) must match to signify a finding  (patterns[above] is OR, conditions is AND).  
+* Example: "conditions" : [{"pattern" :  {"pattern": "xmlns","type": "regex", "scopes": ["code"], "_comment": ""}, "negate_finding": true,"_comment": ""  } ]
+
+### fix_its
+Optional Array of one or more Fixits(see schema below).  Defines "click to apply" fixes that convert dangerous patterns into safe ones.  Multiple fixes can be defined and the dev will be presented with a list of which one they wish to apply.  if fix_its are defined, the patterns array (see above) MUST only contain a single pattern.
+* Example: "fix_its": [{ "name": "Change to HTTPS ", "type": "regex-replace", "_comment": "", "replacement": "https:", "pattern": { "pattern": "http:", "type": "regex", "scopes": [ "code" ], "modifiers": ["i"], "_comment": "" } } ]
+
+### _comment
+Optional string to allow the author of a rule to leave comments or notes to others reading the json file, providing a place to explain things like complicated regex logic, since the json format doesn't provide native comment syntax
+* Example: "_comment" : "overriding default MD5 rule to provide objective-c specific fixits"

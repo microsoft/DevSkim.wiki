@@ -89,7 +89,7 @@ Optional Array of one or more Conditions \([see schema](https://github.com/Micro
 * Example: "conditions" : [{"pattern" :  {"pattern": "xmlns","type": "regex", "scopes": ["code"], "_comment": ""}, "negate_finding": true,"_comment": ""  } ]
 
 ### fix_its
-Optional Array of one or more Fixits(see schema below).  Defines "click to apply" fixes that convert dangerous patterns into safe ones.  Multiple fixes can be defined and the dev will be presented with a list of which one they wish to apply.  if fix_its are defined, the patterns array (see above) MUST only contain a single pattern.
+Optional Array of one or more Fixits \([see schema](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-FixIt-Object-Schema) \).  Defines "click to apply" fixes that convert dangerous patterns into safe ones.  Multiple fixes can be defined and the dev will be presented with a list of which one they wish to apply.  if fix_its are defined, the patterns array (see above) MUST only contain a single pattern.
 * Example: "fix_its": [{ "name": "Change to HTTPS ", "type": "regex-replace", "_comment": "", "replacement": "https:", "pattern": { "pattern": "http:", "type": "regex", "scopes": [ "code" ], "modifiers": ["i"], "_comment": "" } } ]
 
 ### _comment

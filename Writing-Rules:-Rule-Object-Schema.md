@@ -41,3 +41,33 @@ Optional Value
 "_comment": type=string  
 Optional Value  
 }
+
+
+### id  
+id should be in the form DS\#\#\#\#\#\#.  It should be unique per rule, and by convention the first digit should be 1 for public security rules, 2 for rules that are private to an organization security rules \(For example, if Contoso wrote a rule to find an issue specific to it's own template engine, and didn't intend to publish it for others to use\), and 3-9 reserved for future categories (Privacy? Code Style?).  
+* Example: "id":"DS168931"
+
+### name
+Short text identifier of the rule \(e.g. "Banned C function detected \(strcpy\)"\) intended for humans.  Does NOT need to be unique per rule
+* Example:  "name" : "Do not use broken/weak cryptographic hash algorithms"
+
+### overrides
+Optionally, an array of ids (see above) this rule overrides.  If both this rule, and one or more of the ids in overrides fires on the same code, only this rule should be shown.  This is most often used when there is a generic catch all rule as well as a language specific rule.  For example, there is a rule that flags the string MD5 in any file.  There is also a rule to flag MD5CryptoServiceProvider specifically in .net code.  Both rules will match the same code in .net, and are the same issue.  The second rule therefore overrides the first so that they aren't both shown. 
+* Example: "overrides": [ "DS197800" ]
+
+### tags
+Array of strings representing the "sort" of rule this corresponds to, roughly analogous to CWE  heirarchy.  e.g.  "API.DangerousAPI.BannedFunction".  Can be empty.  The list of tags are documented at https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-tags
+* Example : "tags": [ "Cryptography.HashAlgorithm.BrokenOrWeak" ]
+
+### applies_to
+Array of strings dictating what languages/files a rule should be run on.  If absent, a rule runs on every file.  When specifying a particular file, i.e. project.json, the rule will only run on that specific file, not on all JSON files.  The list of values for various languages are documented at  https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-applies_to 
+* Example: "applies_to": [ "objective-c" ]
+
+### severity
+string of one of the following values: critical, important, moderate, best-practice, manual-review.   Describes how severe the finding is, roughly using MSRC severity ratings found at: https://technet.microsoft.com/en-us/security/gg309177.aspx 
+best-practice and manual-review rules do not fire by default, but must be enabled with a user setting.  best-practice rules are low severity or good security hygiene findings that it is recommended people do, but won't necessarily introduce vulnerabilities if they don't.  manual-review rules are situations that, if accurate, are very severe, but the accuracy cannot be determined by DevSkim, so DevSkim points the issues out to a human reviewer for a more in depth look
+* Example: "severity" : "critical"
+
+### description
+Couple sentences/Paragraph describing the problem to help the dev understand the issue.  Should be just a summary, the longer details should go in the external guidance (pointed to in rule_info) 
+* Example: "description" : "strncpy is dangerous, as if the source contains 'n' or more characters, it will not null terminate the destination."

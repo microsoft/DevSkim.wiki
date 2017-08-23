@@ -1,5 +1,6 @@
 Each rules file is an array of one or more Rules object, conforming to the following Schema:
 
+## Schema
 {  
 "id" : type=string   
 Required Value   
@@ -42,6 +43,7 @@ Optional Value
 Optional Value  
 }
 
+## Definitions of each Key/Value Pair
 
 ### id  
 id should be in the form DS\#\#\#\#\#\#.  It should be unique per rule, and by convention the first digit should be 1 for public security rules, 2 for rules that are private to an organization security rules \(For example, if Contoso wrote a rule to find an issue specific to it's own template engine, and didn't intend to publish it for others to use\), and 3-9 reserved for future categories (Privacy? Code Style?).  

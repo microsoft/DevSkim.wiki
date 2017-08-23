@@ -66,7 +66,7 @@ Array of strings dictating what languages/files a rule should be run on.  If abs
 * Example: "applies_to": [ "objective-c" ]
 
 ### severity
-**accepted values**: critical, important, moderate, best-practice, manual-review
+**accepted values**: critical, important, moderate, best-practice, manual-review  
 Describes how severe the finding is, roughly using MSRC severity ratings found at: https://technet.microsoft.com/en-us/security/gg309177.aspx 
 
 

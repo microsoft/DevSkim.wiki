@@ -66,7 +66,10 @@ Array of strings dictating what languages/files a rule should be run on.  If abs
 * Example: "applies_to": [ "objective-c" ]
 
 ### severity
-string of one of the following values: critical, important, moderate, best-practice, manual-review.   Describes how severe the finding is, roughly using MSRC severity ratings found at: https://technet.microsoft.com/en-us/security/gg309177.aspx 
+**accepted values**: critical, important, moderate, best-practice, manual-review
+Describes how severe the finding is, roughly using MSRC severity ratings found at: https://technet.microsoft.com/en-us/security/gg309177.aspx 
+
+
 best-practice and manual-review rules do not fire by default, but must be enabled with a user setting.  best-practice rules are low severity or good security hygiene findings that it is recommended people do, but won't necessarily introduce vulnerabilities if they don't.  manual-review rules are situations that, if accurate, are very severe, but the accuracy cannot be determined by DevSkim, so DevSkim points the issues out to a human reviewer for a more in depth look
 * Example: "severity" : "critical"
 

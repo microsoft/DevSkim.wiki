@@ -14,24 +14,13 @@ The pattern object is the mechanism to detect an actual issue in code.  It is us
     "modifiers": type=array of enum values (string)  
     Optional Value (default is no flags)     
 
+    "scopes": type=array of enum (string)  
+    Optional Value, default is "code"  
 
+    "_comment": type=string  
+    Optional Value  
 }
 ```
-
-'''
-{  
-
-
-"modifiers": type=array of enum values (string)  
-Optional Value (default is no flags)  
-
-"scopes": type=array of enum (string)  
-Optional Value, default is "code"  
-
-"_comment": type=string  
-Optional Value  
-}
-'''
 
 ## Definitions of each Key/Value Pair
 

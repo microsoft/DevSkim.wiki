@@ -4,13 +4,15 @@ The pattern object is the mechanism to detect an actual issue in code.  It is us
 
 ```
 {
+    "pattern": type=string  
+    Required Value 
 
-		"pattern": type=string  
-		Required Value 
 
+    "type": type=enum (string)  
+    Required Value     
 
-		"type": type=enum (string)  
-                Required Value        
+    "modifiers": type=array of enum values (string)  
+    Optional Value (default is no flags)     
 
 
 }
@@ -18,11 +20,7 @@ The pattern object is the mechanism to detect an actual issue in code.  It is us
 
 '''
 {  
-"pattern": type=string  
-Required Value  
 
-"type": type=enum (string)  
-Required Value  
 
 "modifiers": type=array of enum values (string)  
 Optional Value (default is no flags)  

@@ -2,7 +2,7 @@ The pattern object is the mechanism to detect an actual issue in code.  It is us
 
 ## Schema
 '''
-{  
+schema: {  
 "pattern": type=string  
 Required Value  
 

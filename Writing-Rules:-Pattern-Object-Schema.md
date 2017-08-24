@@ -3,7 +3,7 @@ The pattern object is the mechanism to detect an actual issue in code.  It is us
 ## Schema
 
 ```
-"conditions": [ {
+{
 	"value": {
 		"search_in": "finding-only" | "finding-region(-10,10)",
 			default = finding-region(0,0)

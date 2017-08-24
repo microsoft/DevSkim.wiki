@@ -95,7 +95,7 @@ Array of one or more Patterns \([see schema](https://github.com/Microsoft/DevSki
 * Example: "patterns" : [ { "pattern" : "CC_(MD2|MD4|MD5|SHA1)","type" : "regex","scope" : "code"}]
 
 ### conditions
-Optional Array of one or more Conditions \([see schema](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-Conditional-Object-Schema) \) used to further analyze the code after a pattern matches, for additional details that would signify a finding. If present conditions are invoked AFTER a pattern matches code, and while with a pattern (above) a hit from any item in the array constitutes a finding, ALL conditions in the array (if present) must match to signify a finding  (patterns[above] is OR, conditions is AND).  
+Optional Array of one or more Conditions \([see schema](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-Condition-Object-Schema) \) used to further analyze the code after a pattern matches, for additional details that would signify a finding. If present conditions are invoked AFTER a pattern matches code, and while with a pattern (above) a hit from any item in the array constitutes a finding, ALL conditions in the array (if present) must match to signify a finding  (patterns[above] is OR, conditions is AND).  
 * Example: "conditions" : [{"pattern" :  {"pattern": "xmlns","type": "regex", "scopes": ["code"], "_comment": ""}, "negate_finding": true,"_comment": ""  } ]
 
 ### fix_its

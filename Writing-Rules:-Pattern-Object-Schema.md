@@ -7,7 +7,6 @@ The pattern object is the mechanism to detect an actual issue in code.  It is us
     "pattern": type=string  
     Required Value 
 
-
     "type": type=enum (string)  
     Required Value     
 

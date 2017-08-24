@@ -18,9 +18,9 @@ Each rules file is an array of one or more Rules object, conforming to the follo
     Optional value, no default value  
 
     "applies_to": type=array of strings  
-    Optional value, no default value \(default behavior is applies to everything\)  
+    Optional value, no default value (default behavior is applies to everything) 
 
-    "severity": type=enum \(string\)  
+    "severity": type=enum (string)  
     Required Value  
 
     "description": type=string  

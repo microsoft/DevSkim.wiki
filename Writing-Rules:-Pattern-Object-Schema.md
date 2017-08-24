@@ -28,7 +28,7 @@ String representing the pattern to match.  Usually a regular expression, but can
 * Example: "pattern" : "CC_(MD2|MD4|MD5|SHA1)"
 
 ### type
-**accepted values**: regex, regex-word, string, substring
+**accepted values**: regex, regex-word, string, substring   
 specifier for the format of the pattern, to make the intent of certain patterns clearer to a human and easier to implement. The behaviors are as follows:
 * regex: specifies that the pattern is a standard javascript/c# syntax regular expression
 * regex-word: behind the scenes a \b prefix and suffix is added to the pattern so that it matches a full word.  this makes the pattern a tad easier to read by allowing the author to omit the \b's within it.  e.g. reading a pattern of "rand" is a bit easier than "\brand\b".  The former is immediately clear that the author intended to find the word rand rather than brand.
@@ -39,7 +39,7 @@ Behind the scenes each of these is transformed into a regular expression.  An au
 * example: "type" : "regex"
 
 ### modifiers
-**accepted values**: i, d, m
+**accepted values**: i, d, m   
 regular expression modifiers that can further control the behavior of the search pattern.  the modifiers are:
 * i: case insensitive search
 * d: dot match all
@@ -49,7 +49,7 @@ modifiers can be used with all pattern types (see above).
 * example: "modifier" : ["i", "m"]
 
 ### scopes
-**accepted values**: code, html, comment, all
+**accepted values**: code, html, comment, all   
 Array that specifies what "part" of a source file the finding should be in.  If left absent, DevSkim assumes the scope is "code".    the scopes are:
 * code: sections of a source file that represent executable logic of that language (i.e. that part of the file is NOT a comment, nor, in the case of some languages, is it embedded html)
 * comment: non-executable documentation that the devs leave in source code to explain the code to themselves or other devs (e.g. /*I am a comment */).  This scope is useful if setting up manual-review rules to spot comments like "To-do: add security".  

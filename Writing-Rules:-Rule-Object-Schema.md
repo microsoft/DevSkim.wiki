@@ -32,13 +32,13 @@ Each rules file is an array of one or more Rules object, conforming to the follo
     "rule_info": type=string  
     Required Value 
 
-    "patterns": type=array of [Patterns](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-Pattern-Object-Schema)  
+    "patterns": type=array of Pattern  
     Required Value  
  
-    "conditions": type=array of [Conditions](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-Conditional-Object-Schema)  
+    "conditions": type=array of Conditions
     Optional Value  
 
-    "fix_its": type=array of [Fix_its](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-FixIt-Object-Schema)   
+    "fix_its": type=array of Fix_its   
     Optional Value  
 
     "_comment": type=string  

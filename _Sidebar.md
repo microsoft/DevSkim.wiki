@@ -1,5 +1,6 @@
 ## Getting Started
 1. [[Introduction]]
+4. **Using DevSkim**
 2. [[Writing Rules]]
    - [[Rule Object Schema]]
    - [[applies_to]]
@@ -8,4 +9,4 @@
    - [[Condition Object Schema]]
    - [[FixIt Object Schema]]
    - [[An Example Rule]]
-4. **Using DevSkim**
+

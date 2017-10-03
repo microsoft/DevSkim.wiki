@@ -2,7 +2,7 @@
 1. [[Introduction]]
 2. [[Writing Rules]]
    - [[An Example Rule]]
-   - [[Custom Routing]]
+   - [[applies_to]]
    - [[Legacy Routing]]
 4. [[Taking a look at the DynamicDictionary]]
 5. [[Async]]

@@ -1,8 +1,7 @@
 ## Getting Started
 1. [[Introduction]]
-2. [[Exploring the Nancy module]]
-3. **Routing**
-   - [[Defining Routes]]
+2. [[Writing Rules]]
+   - [[An Example Rule]]
    - [[Custom Routing]]
    - [[Legacy Routing]]
 4. [[Taking a look at the DynamicDictionary]]

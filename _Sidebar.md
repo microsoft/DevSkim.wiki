@@ -7,5 +7,5 @@
    - [[Pattern Object Schema]]
    - [[Condition Object Schema]]
    - [[FixIt Object Schema]]
-   - [[An Example Rule]
+   - [[An Example Rule]]
 4. **Using DevSkim**

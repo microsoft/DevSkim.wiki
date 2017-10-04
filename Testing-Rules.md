@@ -1,0 +1,1 @@
+Rules testing can be automated by creating a test file

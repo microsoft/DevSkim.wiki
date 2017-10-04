@@ -1,17 +1,13 @@
 ## Documentation
 
-[[_Sidebar]]
+[[Documantation]]
 
 [[Breaking Changes]]
 
 ## Community
-[[(Slack) For realtime question / answers|http://slack.nancyfx.org/]]
+[[GitHub|https://github.com/Microsoft/DevSkim/issues]]
 
-[[Nancy tag|http://stackoverflow.com/questions/tagged/nancy]] on Stack Overflow for question / answers
-
-[[Nancy Community Blog|http://blog.nancyfx.org/]]
-
-You can also follow the discussion on Twitter using the [#NancyFx](http://twitter.com/search?q=%23Nancyfx) hashtag.
+[[devskim tag|http://stackoverflow.com/questions/tagged/devskim]] on Stack Overflow for question / answers
 
 [[Blog Posts, Video & Audio]]
 

@@ -1,6 +1,6 @@
 ## Documentation
 
-[[Documantation]]
+[[Documentation]]
 
 [[Breaking Changes]]
 

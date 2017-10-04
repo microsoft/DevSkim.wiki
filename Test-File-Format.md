@@ -12,28 +12,42 @@ int main()
    char src[40];
    char dest[100];
 
-   strcpy(dest, src); 
-   strcat(dest, "http://localhost");
+   strcpy(dest, src);                // This line is expected to be flagged
+   strcat(dest, "http://localhost"); // This line too
 }
 ```
-## Naming and Directory Structure
+# Naming and Directory Structure
 
 Test files are stored together with rules and usually organized under `/tests` directory. Structure of directories is not specified, but test files must have a `.test` extension. 
 
 Name of the test file can consists of rule ID in which case the header of the file can be simplified. See below.
 
-## Header
+# Header
 
 Header contains of following optional parameters
 
 ### language:
 
-Parameter defines language(s) in which the content is written. In case of multiple values each language is separated by comma `,`
+Parameter defines language(s) in which the content is written. In case of multiple values each language is separated by comma `,`. If `language:` parameter is missing devskim will try to auto-detect the appropriate language from file name.
 
 ```
 language: c
 ```
-
+or
 ```
 language: c, cpp, objective-c
 ```
+
+### line:
+
+Parameter `line:` defines at which line the issue is expected. Lines are counted from the `===` delimiter starting with **1**. Parameter has a following format
+
+```
+line: <line_number> expect <rule_id>
+```
+for example
+```
+line: 6 expect DS185832
+```
+
+In case of multiple issues being expected on one line, rule IDs can be separated by a comma `,` or multiple `line:` parameters with the same line number.

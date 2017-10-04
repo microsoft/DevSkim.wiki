@@ -50,7 +50,7 @@ for example
 line: 6 expect DS185832
 ```
 
-In case of multiple issues being expected on one line, rule IDs can be separated by a comma `,` or multiple `line:` parameters with the same line number. 
+In case of multiple issues being expected on one line, rule IDs can be separated by a comma `,`. Multiple `line:` parameters with the same line number are also possible. 
 
 Following examples have identical functionality:
 ```
@@ -60,3 +60,4 @@ line: 7 expect DS141863, DS137138
 line: 7 expect DS141863
 line: 7 expect DS137138
 ```
+

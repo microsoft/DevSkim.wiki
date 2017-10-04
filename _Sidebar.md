@@ -1,5 +1,5 @@
 ## Getting Started
-1. [[Home]]
+1. [[Introduction]]
 4. **Using DevSkim**
 2. [[Writing Rules]]
    - [[Rule Object Schema]]

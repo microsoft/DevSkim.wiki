@@ -8,6 +8,6 @@
    - [[Pattern Object Schema]]
    - [[Condition Object Schema]]
    - [[FixIt Object Schema]]
-   - [[An Example Rule]]
+   - [[Sample Rule]]
 3. [[Testing Rules]]
    - [[Test File Format]]

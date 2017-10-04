@@ -63,9 +63,9 @@ line: 7 expect DS137138
 
 ## Simplified Header
 
-Header can be simplified when rule ID is used for a test file name. *DevSkim* wile take the rule ID and use it to complete any information missing from the header.
+Header can be simplified when rule ID is used for the test file name. *DevSkim* wile take the rule ID and use it to complete any information missing from the header.
 
-Following example is a valid test file, because content language was taken from the rule's `applies_to` section. Every `line:` parameter without rule ID will use the rule ID from the file name.
+Following example is a valid test file, where content language is taken from the rule's `applies_to` section. Every `line:` parameter without rule ID will use the rule ID from the file name.
 
 **DS154189.test**
 ```

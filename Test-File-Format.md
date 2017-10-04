@@ -16,13 +16,13 @@ int main()
    strcat(dest, "http://localhost"); // This line too
 }
 ```
-# Naming and Directory Structure
+## Naming and Directory Structure
 
 Test files are stored together with rules and usually organized under `/tests` sub-directory. Structure of directories is not specified, but test files must have a `.test` extension. 
 
 Name of the test file can consists of rule ID in which case the header of the file can be simplified. See below.
 
-# Header
+## Header
 
 Header contains of following optional parameters
 

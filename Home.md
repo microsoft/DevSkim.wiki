@@ -7,7 +7,7 @@
 ## Community
 [[GitHub Issues|https://github.com/Microsoft/DevSkim/issues]] for bug and feature reporting
 
-[[devskim tag|http://stackoverflow.com/questions/tagged/devskim]] on Stack Overflow for question / answers
+[[DevSkim tag|http://stackoverflow.com/questions/tagged/DevSkim]] on Stack Overflow for question / answers
 
 [[Blog Posts, Video & Audio]]
 

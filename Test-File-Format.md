@@ -6,7 +6,7 @@ Header is separated from content by a line containing at least three equal signs
 language: c, cpp
 line: 6 expect DS185832
 line: 7 expect DS141863, DS137138
-================================
+==================================
 int main()
 {
    char src[40];
@@ -18,7 +18,7 @@ int main()
 ```
 # Naming and Directory Structure
 
-Test files are stored together with rules and usually organized under `/tests` directory. Structure of directories is not specified, but test files must have a `.test` extension. 
+Test files are stored together with rules and usually organized under `/tests` sub-directory. Structure of directories is not specified, but test files must have a `.test` extension. 
 
 Name of the test file can consists of rule ID in which case the header of the file can be simplified. See below.
 
@@ -28,7 +28,7 @@ Header contains of following optional parameters
 
 ### language:
 
-Parameter defines language(s) in which the content is written. In case of multiple values each language is separated by comma `,`. If `language:` parameter is missing devskim will try to auto-detect the appropriate language from file name.
+Parameter defines language(s) in which the content is written. In case of multiple values each language is separated by comma `,`. If `language:` parameter is missing *DevSkim* will try to autodetect the appropriate language from file name.
 
 ```
 language: c
@@ -61,3 +61,20 @@ line: 7 expect DS141863
 line: 7 expect DS137138
 ```
 
+## Simplified Header
+
+Header can be simplified when rule ID is used for a test file name. *DevSkim* wile take the rule ID and use it to complete any information missing from the header.
+
+Following example is a valid test file, because content language was taken from the rule's `applies_to` section. Every `line:` parameter without rule ID will use the rule ID from the file name.
+
+**DS154189.test**
+```
+line: 3
+line: 4 
+==========
+int main()
+{
+   printf("Hello");
+   printf("World!");
+}
+```

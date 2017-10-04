@@ -9,4 +9,5 @@
    - [[Condition Object Schema]]
    - [[FixIt Object Schema]]
    - [[An Example Rule]]
-
+3. [[Testing Rules]]
+   - [[Test File Format]]

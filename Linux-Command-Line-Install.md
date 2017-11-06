@@ -18,3 +18,17 @@ dpkg -i devskim-0.1.5_amd64.deb
 ```
 devskim analyze PATH
 ```
+
+### Example
+
+```
+# mkdir test
+# echo "var x = MD5();" > test/md5-test.js
+# devskim analyze test
+file:test/md5.js
+        line:1,8 - DS126858 [Critical] - Weak/Broken Hash Algorithm
+
+Issues found: 1 in 1 files
+Files analyzed: 1
+Files skipped: 0
+```

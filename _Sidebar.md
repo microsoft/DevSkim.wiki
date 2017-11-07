@@ -1,6 +1,7 @@
 ## Getting Started
 1. [[Introduction]]
 4. **Using DevSkim**
+   - [[Linux Command Line Install]]
 2. [[Writing Rules]]
    - [[Rule Object Schema]]
    - [[applies_to]]

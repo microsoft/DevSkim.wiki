@@ -16,17 +16,17 @@ Options:
   -i|--ignore-default-rules  Ignore rules bundled with DevSkim
 
 Output format options:
-%F      file path
-%L      start line number
-%C      start column
-%l      end line number
-%c      end column
-%I      location inside file
-%i      match length
-%m      match
-%R      rule id
-%N      rule name
-%S      severity
-%D      issue description
-%T      tags(comma-separated)
+    %F      file path
+    %L      start line number
+    %C      start column
+    %l      end line number
+    %c      end column
+    %I      location inside file
+    %i      match length
+    %m      match
+    %R      rule id
+    %N      rule name
+    %S      severity
+    %D      issue description
+    %T      tags(comma-separated)
 ```

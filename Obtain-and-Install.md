@@ -1,5 +1,5 @@
-Latest version of DevSkim CLI can be downloaded from [Release Section](https://github.com/Microsoft/DevSkim/releases)
-Installation steps are different for each operating system.
+Latest version of DevSkim CLI can be downloaded from [Release Section](https://github.com/Microsoft/DevSkim/releases).
+Installation steps differ for each operating system.
 
 # Windows (x64)
 

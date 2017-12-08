@@ -3,6 +3,7 @@
 2. [[Using DevSkim]]
 2. [[Command Line Interface]]
    - [[Install CLI]]
+   - [Install](Install CLI)
 3. [[Writing Rules]]
    - [[Rule Object Schema]]
    - [[applies_to]]

@@ -1,6 +1,5 @@
 ## Index
 1. [[Introduction]]
-2. [[Using DevSkim]]
 2. [[Command Line Interface]]
    - [[Obtain and Install]]
 3. [[Writing Rules]]

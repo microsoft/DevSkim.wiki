@@ -21,4 +21,9 @@ Use "devskim [command] --help" for more information about a command.
 ```
 ## Commands
 
-Command Line Interface provides list of commands to be used
+Command Line Interface provides list of commands to be used:
+ - [[Analyze]]
+ - [[Catalogue]]
+ - [[Pack]]
+ - [[Test]]
+ - [[Verify]]

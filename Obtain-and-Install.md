@@ -1,12 +1,23 @@
-You can install DevSkim on Debian/Ubuntu distributions using `apt` or `dpkg`.
+Latest version of DevSkim CLI can be downloaded from [Release Section](https://github.com/Microsoft/DevSkim/releases)
+Installation steps are different for each operating system.
+
+# Windows (x64)
+
+DevSkim is available for 64-bit version of Windows only and is distributed as a zip archive and MSI
+
+## ZIP Archive
+
+Extract files from ZIP archive by opening the archive in file explorer and copying files to destination folder.
 
 # Linux
 
 ## Ubuntu / Debian
 
+Install DevSkim on Debian/Ubuntu based distributions using `apt` or `dpkg`.
+
 ```
 # Download the .deb file from Github
-wget https://github.com/Microsoft/DevSkim/releases/download/0.1.5/devskim-0.1.5_amd64.deb
+wget https://github.com/Microsoft/DevSkim/releases/download/X.Y.Z/devskim-X.Y.Z_amd64.deb
 
 # Install it
 dpkg -i devskim-0.1.5_amd64.deb

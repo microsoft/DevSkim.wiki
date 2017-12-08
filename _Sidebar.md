@@ -1,7 +1,9 @@
-## Index
+## Getting Started
 1. [[Introduction]]
 2. [[Command Line Interface]]
    - [[Obtain and Install]]
+
+## How-To
 3. [[Writing Rules]]
    - [[Rule Object Schema]]
    - [[applies_to]]

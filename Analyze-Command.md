@@ -1,4 +1,4 @@
-Analyze command
+
 
 ```console
 Usage: devskim analyze [arguments] [options]

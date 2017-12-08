@@ -2,7 +2,7 @@
 1. [[Introduction]]
 2. [[Using DevSkim]]
 2. [[Command Line]]
-   - [[Linux Command Line Install]]
+   - [[nstall]]
 3. [[Writing Rules]]
    - [[Rule Object Schema]]
    - [[applies_to]]

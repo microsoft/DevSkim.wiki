@@ -1,7 +1,7 @@
 ## Getting Started
 1. [[Introduction]]
 2. [[Using DevSkim]]
-2. [[Command Line]]
+2. [[Command Line Interface]]
    - [[Install]]
 3. [[Writing Rules]]
    - [[Rule Object Schema]]

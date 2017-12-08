@@ -1,8 +1,9 @@
 ## Getting Started
 1. [[Introduction]]
-4. [[Using DevSkim]]
+2. [[Using DevSkim]]
+2. [[Command Line]]
    - [[Linux Command Line Install]]
-2. [[Writing Rules]]
+3. [[Writing Rules]]
    - [[Rule Object Schema]]
    - [[applies_to]]
    - [[tags]]
@@ -10,5 +11,5 @@
    - [[Condition Object Schema]]
    - [[FixIt Object Schema]]
    - [[Sample Rule]]
-3. [[Testing Rules]]
+4. [[Testing Rules]]
    - [[Test File Format]]

@@ -1,4 +1,4 @@
-## Getting Started
+## Index
 1. [[Introduction]]
 2. [[Using DevSkim]]
 2. [[Command Line Interface]]

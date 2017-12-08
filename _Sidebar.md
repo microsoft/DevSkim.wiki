@@ -3,6 +3,10 @@
 2. [[Command Line Interface]]
    - [[Obtain and Install]]
    - [[Analyze Command]]
+   - [[Catalogue Command]]
+   - [[Pack Command]]
+   - [[Test Command]]
+   - [[Verify Command]]
 ## How-To
 3. [[Writing Rules]]
    - [[Rule Object Schema]]

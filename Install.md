@@ -1,6 +1,8 @@
 You can install DevSkim on Debian/Ubuntu distributions using `apt` or `dpkg`.
 
-### Installation
+# Linux
+
+## Ubuntu / Debian
 
 ```
 # Download the .deb file from Github

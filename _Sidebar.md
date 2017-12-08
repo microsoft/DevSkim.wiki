@@ -2,7 +2,8 @@
 1. [[Introduction]]
 2. [[Command Line Interface]]
    - [[Obtain and Install]]
-
+   - [[Analyze]]
+      * neco
 ## How-To
 3. [[Writing Rules]]
    - [[Rule Object Schema]]

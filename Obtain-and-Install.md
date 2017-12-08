@@ -3,7 +3,7 @@ Installation steps are different for each operating system.
 
 # Windows (x64)
 
-DevSkim is available for 64-bit version of Windows only and is distributed as a zip archive and MSI
+DevSkim is available for 64-bit version of Windows only and is distributed as a zip archive
 
 ## ZIP Archive
 

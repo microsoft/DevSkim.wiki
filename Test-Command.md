@@ -14,4 +14,4 @@ Options:
 devskim test /home/user/my/rules/
 ```
 
-More on information: [[Testing Rules]]
+More information about testing: [[Testing Rules]]

@@ -60,16 +60,16 @@ devskim analyze /home/user/myproject -r /my/rules/directory -r /my/other/rules -
 DevSkim scan results can be stored in a file in several formats [text, json, [sarif](https://rawgit.com/sarif-standard/sarif-spec/master/Static%20Analysis%20Results%20Interchange%20Format%20(SARIF).html)]. If no output file is specified, then **standard output** is being used.
 
 ```console
-# simple output to file (text)
+# simple output to a file (text)
 devskim analyze /home/user/myproject results.txt
 
-# simple output to file (text) explicit
+# simple output to a file (text) explicit
 devskim analyze /home/user/myproject results.txt -f text
 
-# simple output to file (json)
+# simple output to a file (json)
 devskim analyze /home/user/myproject results.txt -f json
 
-# simple output to file (sarif)
+# simple output to a file (sarif)
 devskim analyze /home/user/myproject results.txt -f sarif
 ```
 

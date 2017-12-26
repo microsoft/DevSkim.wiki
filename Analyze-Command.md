@@ -37,15 +37,15 @@ Output format options:
 devskim analyze /home/user/myproject
 ```
 
-## Using custom rules and severity
+## Custom rules and severity
 
-In order to look only for issues with certain severity (critical, important etc..) there is a *-s|--severity* switch. See the following example:
+In order to look only for issues with certain severity (critical, important etc..) there is a `-s|--severity` switch. See the following example:
 
 ```console
 devskim analyze /home/user/myproject -s critical -s important
-```
+```Using c
 
-When using custom rules the *-r|--rules* switch needs to be used. Each *--rules* switch defines a directory with rules. In case of using the external rules only the *-i|--ignore-default-rules* switch is used to prevent DevSkim from loading the default set of rules.
+When using custom rules the `-r|--rules` switch needs to be used. Each `--rules` switch defines a directory with rules. In case of using the external rules only the `-i|--ignore-default-rules` switch is used to prevent DevSkim from loading the default set of rules.
 
 ```console
 # use default rules AND custom rules

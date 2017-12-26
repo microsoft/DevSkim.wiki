@@ -1,1 +1,1 @@
-Rules testing can be automated by creating a test file
+Rules testing can be automated by creating a test file [[Test File Format]]

@@ -57,6 +57,6 @@ devskim analyze /home/user/myproject -r /my/rules/directory -r /my/other/rules -
 
 ## Output file and format
 
-DevSkim scan results can be stored in a file in several formats [text, json, sarif(https://rawgit.com/sarif-standard/sarif-spec/master/Static%20Analysis%20Results%20Interchange%20Format%20(SARIF).html)]. If no output file is specified, then **standard output** is being used.
+DevSkim scan results can be stored in a file in several formats [text, json, [sarif](https://rawgit.com/sarif-standard/sarif-spec/master/Static%20Analysis%20Results%20Interchange%20Format%20(SARIF).html)]. If no output file is specified, then **standard output** is being used.
 
 

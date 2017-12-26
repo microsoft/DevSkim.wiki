@@ -1,4 +1,3 @@
-
 ```console
 Usage: devskim analyze [arguments] [options]
 
@@ -83,6 +82,9 @@ devskim analyze /home/user/myproject results.txt -f text -o "%F [%R]"
 
 # Output file name, line and column and issue name
 devskim analyze /home/user/myproject results.txt -f text -o "%F:%L:%C - %N"
+
+# Output into .csv file
+devskim analyze /home/user/myproject results.txt -f text -o "%F,%L,%C,%R"
 ```
 
 When using `json` format, the `--output-format` switch is used to specify the list of json object properties

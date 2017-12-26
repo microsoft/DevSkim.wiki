@@ -1,5 +1,4 @@
 
-
 ```console
 Usage: devskim analyze [arguments] [options]
 
@@ -29,4 +28,19 @@ Output format options:
     %S      severity
     %D      issue description
     %T      tags(comma-separated)
+```
+
+*Analyze* command scans the source directory for potential issues, using default or external set of rules. Detected issues in source files are displayed to **standard error output**. If not specified the default severity levels for issues are _[critical, important, moderate, practice]_.
+
+```console
+# Easiest way to scan
+devskim analyze /home/user/myproject
+```
+
+## Providing custom rules and severity
+
+In order to look only for issues with certain severity (critical, important etc..) there is a *-s|--severity* switch. See the following example:
+
+```console
+devskim analyze /home/user/myproject -s critical -s important
 ```

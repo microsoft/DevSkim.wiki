@@ -59,4 +59,38 @@ devskim analyze /home/user/myproject -r /my/rules/directory -r /my/other/rules -
 
 DevSkim scan results can be stored in a file in several formats [text, json, [sarif](https://rawgit.com/sarif-standard/sarif-spec/master/Static%20Analysis%20Results%20Interchange%20Format%20(SARIF).html)]. If no output file is specified, then **standard output** is being used.
 
+```console
+# simple output to file (text)
+devskim analyze /home/user/myproject results.txt
 
+# simple output to file (text) explicit
+devskim analyze /home/user/myproject results.txt -f text
+
+# simple output to file (json)
+devskim analyze /home/user/myproject results.txt -f json
+
+# simple output to file (sarif)
+devskim analyze /home/user/myproject results.txt -f sarif
+```
+
+### Custom output format
+
+Output format can be customized using `-o|--output-format` switch. In case `text` format the switch accepts free formated text where special control sequences are being replaced with issue specific information. 
+
+```console
+# Output file name and issue number 
+devskim analyze /home/user/myproject results.txt -f text -o "%F [%R]"
+
+# Output file name, line and column and issue name
+devskim analyze /home/user/myproject results.txt -f text -o "%F:%L:%C - %N"
+```
+
+When using `json` format, the `--output-format` switch is used to specify the list of json object properties
+
+```console
+# Output file name and issue number 
+devskim analyze /home/user/myproject results.json -f json -o %F%R
+
+# Output file name, line and column and issue name
+devskim analyze /home/user/myproject results.json -f json -o %F%L%C%N
+```

@@ -10,7 +10,7 @@ Options:
   -c|--column   Column in catalogue
 ```
 
-*Catalogue* command produces `.csv` file catalogue of rules in the given directory. This command is useful to get a better (list like) view on the rules and their properties. Following command produces simple list of rules in the directory.
+**Catalogue** command produces `.csv` file catalogue of rules in the given directory. This command is useful to get a better (list like) view on the rules and their properties. Following command produces simple list of rules in the directory.
 
 ```console
 devskim catalogue /home/user/my/rules/ catalogue.csv

@@ -13,7 +13,7 @@ Options:
 *Catalogue* command produces `.csv` file catalogue of rules in the given directory. This command is useful to get a better (list like) view on the rules and their properties. Following command produces simple list of rules in the directory.
 
 ```console
-devskim catalogue /home/user/my/rules/ /home/user/catalogue.csv
+devskim catalogue /home/user/my/rules/ catalogue.csv
 ```
 
 The newly created file `catalogue.csv` will look like this:
@@ -29,8 +29,6 @@ The newly created file `catalogue.csv` will look like this:
 .
 "DS109501"
 "DS106863"
-"DS106864"
-"DS106865"
 ```
 
 ## Custom columns
@@ -38,7 +36,7 @@ The newly created file `catalogue.csv` will look like this:
 In order to see other properties beside `id`, the `-c|--column` switch is being used. Each `-c|--column` switch defines rule property to be added.
 
 ```console
-devskim catalogue /home/user/my/rules/ /home/user/catalogue.csv -c id -c name -c severity
+devskim catalogue /home/user/my/rules/ catalogue.csv -c id -c name -c severity
 ```
 
 In this case, newly created file `catalogue.csv` will look like this:

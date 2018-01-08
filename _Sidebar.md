@@ -1,14 +1,20 @@
 ## Getting Started
 1. [[Introduction]]
-2. [[Command Line Interface]]
+2. [[IDE]]
+   - [[Visual Studio]]
+   - [[Visual Studio Code]]
+   - [[Sublime]]
+3. [[Command Line Interface]]
    - [[Obtain and Install]]
    - [[Analyze Command]]
    - [[Catalogue Command]]
    - [[Pack Command]]
    - [[Test Command]]
    - [[Verify Command]]
-## How-To
-3. [[Writing Rules]]
+4. [[API]]
+
+## Advanced
+5. [[Writing Rules]]
    - [[Rule Object Schema]]
    - [[applies_to]]
    - [[tags]]
@@ -16,5 +22,5 @@
    - [[Condition Object Schema]]
    - [[FixIt Object Schema]]
    - [[Sample Rule]]
-4. [[Testing Rules]]
+6. [[Testing Rules]]
    - [[Test File Format]]

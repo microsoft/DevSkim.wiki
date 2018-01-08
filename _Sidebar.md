@@ -1,4 +1,4 @@
-## Getting Started
+## Index
 1. [[Introduction]]
 2. [[IDE]]
    - [[Visual Studio Extension]]
@@ -13,8 +13,6 @@
    - [[Verify Command]]
 4. [[API]]
    - [[Reference]]
-
-## Advanced
 5. [[Writing Rules]]
    - [[Rule Object Schema]]
    - [[applies_to]]

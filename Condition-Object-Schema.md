@@ -19,3 +19,13 @@ To solve that problem, DevSkim rules support an array of "Conditions" - addition
     Optional Value  
 }
 ```
+
+## Definitions of each Key/Value Pair
+
+### pattern
+String representing the pattern to match.  Usually a regular expression, but can also be a simple string The format of the pattern (`regex`, `string`, etc.) is specified by type (see below) value. Since rules are implemented in JSON, certain characters must be escaped (quotes, backslashes, etc.).
+* Example: `"pattern" : "CC_(MD2|MD4|MD5|SHA1)"`
+
+### _comment
+Optional string to allow the author of a rule to leave comments or notes to others reading the json file, providing a place to explain things like complicated regex logic, since the json format doesn't provide native comment syntax
+* Example: `"_comment" : "this ugly regex is a catchall for all of the banned c functions that don't otherwise have their own rule"`

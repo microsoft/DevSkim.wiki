@@ -5,7 +5,7 @@
    - [[Visual Studio Code Plugin]]
    - [[Sublime Plugin]]
 3. [[Command Line Interface]]
-   - [[Obtain and Install]]
+   - [[Download and Install]]
    - [[Analyze Command]]
    - [[Catalogue Command]]
    - [[Pack Command]]

@@ -1,9 +1,9 @@
 ## Getting Started
 1. [[Introduction]]
 2. [[IDE]]
-   - [[Visual Studio]]
-   - [[Visual Studio Code]]
-   - [[Sublime]]
+   - [[Visual Studio Extension]]
+   - [[Visual Studio Code Plugin]]
+   - [[Sublime Plugin]]
 3. [[Command Line Interface]]
    - [[Obtain and Install]]
    - [[Analyze Command]]
@@ -12,6 +12,7 @@
    - [[Test Command]]
    - [[Verify Command]]
 4. [[API]]
+   - [[Reference]]
 
 ## Advanced
 5. [[Writing Rules]]

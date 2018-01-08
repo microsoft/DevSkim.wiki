@@ -27,7 +27,7 @@ String representing the pattern to match.  Usually a regular expression, but can
 * Example: `"pattern" : "CC_(MD2|MD4|MD5|SHA1)"`
 
 ### search_in
-String representing region to search with `pattern`. To search only in in the region specified by rule `pattern` result, the value will be `finding-only`. To search lines before and after the finding use `finding-region(begin_offset,end_offset)`. The values for `begin_offset` and 'end_offset` are zero based relative to finding. Finding line is 0. Eg. `finding-region(-3,0)` means 3 lines *before* the finding. Similarly `finding-region(0,3)` refers to 3 lines *after* the finding.
+String representing region to search with `pattern`. To search only in in the region specified by rule `pattern` result, the value will be `finding-only`. To search lines before and after the finding use `finding-region(begin_offset,end_offset)`. The values for `begin_offset` and `end_offset` are zero based relative to finding. Finding line is 0. Eg. `finding-region(-3,0)` means 3 lines *before* the finding. Similarly `finding-region(0,3)` refers to 3 lines *after* the finding.
 If `search_in` is omitted or left blank the finding region is limited to the line of the original finding.
 * Example: `"search_in" : "finding-region(-5,5)"`
 

@@ -68,6 +68,7 @@ string fileName = "main.cpp";
 string language = Language.FromFileName(fileName);
 
 string content = File.ReadAllText("main.cpp");
+
 // Analyze content, using detected language
 Issue[] issues = processor.Analyze(content, language); 
 ```

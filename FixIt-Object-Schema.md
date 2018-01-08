@@ -1,4 +1,4 @@
-
+The `FixIt` defines logic to convert the vulnerable code into safe code, with the pattern defining the specific code that should be changed.
 
 ```
 {

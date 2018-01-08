@@ -47,6 +47,9 @@ RuleSet rules = RuleSet.FromDirectory("/home/user/rules);
 // Create RuleProcessor and pass the ruleset
 RuleProcessor processor = new RuleProcessor(rules);
 
+// Get content for analysis
+string content = File.ReadAllText("main.cpp");
+
 // Analyze text input, using rules for C++
-Issue[] issues = processor.Analyze("strcpy(dest,src);\nprintf("hello");", "cpp"); 
+Issue[] issues = processor.Analyze(content, "cpp"); 
 ```

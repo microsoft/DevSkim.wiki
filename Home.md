@@ -15,6 +15,5 @@
 
 ## Contributing
 * [[What can you help us out with]]
-* [[Getting the source code]]
 * [[Git Workflow]]
-* Coding styles
+* [[Coding styles]]

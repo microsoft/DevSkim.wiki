@@ -29,9 +29,9 @@ A clarifying pattern to run after the pattern in the root rule finds a match.  T
 ### search_in
 String, directing where the pattern in the condition should be run. Two formats are accepted:
 
-`finding-only` the pattern should only be run against the code originally matched by the root rule's pattern 
+`finding-only`: the pattern should only be run against the code originally matched by the root rule's pattern 
 
-`finding-region(<integer>,<integer>)` the _<integer>_ values are line numbers relative to the line of code the root rule pattern matched (inclusive).  Negative integers mean lines BEFORE the finding, 0 means line OF finding, and positive values are lines after the finding.  the pattern should be applied to all of the code in the region specified.  For example, `finding-region(-5,0)` designates that the pattern should apply to all code in the five lines prior to the finding up to and including the line the finding is on.  To exclude the line the finding is on, finding-region(-5,-1) should be used.  `fidning-region(-5,5)` applies the pattern to the swath of code five lines prior to the finding, through five lines after the finding.   
+`finding-region(<integer>,<integer>)`: the _<integer>_ values are line numbers relative to the line of code the root rule pattern matched (inclusive).  Negative integers mean lines BEFORE the finding, 0 means line OF finding, and positive values are lines after the finding.  the pattern should be applied to all of the code in the region specified.  For example, `finding-region(-5,0)` designates that the pattern should apply to all code in the five lines prior to the finding up to and including the line the finding is on.  To exclude the line the finding is on, finding-region(-5,-1) should be used.  `fidning-region(-5,5)` applies the pattern to the swath of code five lines prior to the finding, through five lines after the finding.   
 * Example: `"search_in" : "finding-region(-5,5)"`
 
 ### negate_finding

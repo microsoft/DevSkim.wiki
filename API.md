@@ -50,6 +50,24 @@ RuleProcessor processor = new RuleProcessor(rules);
 // Get content for analysis
 string content = File.ReadAllText("main.cpp");
 
-// Analyze text input, using rules for C++
+// Analyze content, using rules for C++
 Issue[] issues = processor.Analyze(content, "cpp"); 
+
+// Analyze content, using rules for C and C++
+issues = processor.Analyze(content, new string[] { "c", "cpp"}); 
+```
+
+### Auto detecting the language
+
+The programing language of a content file can be auto detected from filename using `Language` class
+
+```csharp
+string fileName = "main.cpp";
+
+// Detect language
+string language = Language.FromFileName(fileName);
+
+string content = File.ReadAllText("main.cpp");
+// Analyze content, using detected language
+Issue[] issues = processor.Analyze(content, language); 
 ```

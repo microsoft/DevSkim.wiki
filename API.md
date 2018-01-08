@@ -20,3 +20,20 @@ dotnet add package Microsoft.DevSkim
    <PackageReference Include="Microsoft.DevSkim" Version="0.3.6" />
 </ItemGroup>
 ```
+
+## The Workflow
+
+**DevSkim** library consists of two main classes, `Ruleset` collection which loads and contains rules and `RuleProcessor` which applies given rule set to a text content and returns results.
+
+### Preparing Ruleset
+
+The `Ruleset` can be created from a directory, file or free form text.
+
+```csharp
+// verbose way
+RuleSet rules = new RuleSet();
+rules.AddDirectory("/home/user/rules);
+
+// faster way
+RuleSet fastRules = RuleSet.FromDirectory("/home/other/rules);
+```

@@ -24,7 +24,10 @@ To solve that problem, DevSkim rules support an array of "Conditions" - addition
 
 ### pattern
 A clarifying pattern to run after the pattern in the root rule finds a match.  This pattern either MUST match (if `negate_finding` [see below] is absent or false), or MUST NOT match (if negate_finding is true)  for the finding designated by the root rule pattern to be valid 
-* Example: `"pattern" : "CC_(MD2|MD4|MD5|SHA1)"`
+* Example: `"pattern" : { "pattern" : "CC_(MD2|MD4|MD5|SHA1))", 
+"type" : "regex", 
+"scopes" : ["code"] 
+}`
 
 ### search_in
 String, directing where the pattern in the condition should be run. Two formats are accepted:

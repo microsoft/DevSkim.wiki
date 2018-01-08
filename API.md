@@ -59,7 +59,7 @@ issues = processor.Analyze(content, new string[] { "c", "cpp"});
 
 ### Auto detecting the language
 
-The programing language of a content file can be auto detected from filename using `Language` class
+The programing language of a content file can be auto detected from filename using the `Language` class.
 
 ```csharp
 string fileName = "main.cpp";

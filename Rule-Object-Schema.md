@@ -91,15 +91,15 @@ The string name of a markdown file containing more info about the rule, e.g. DS1
 * Example: "rule_info" : "DS197800.md"
 
 ### patterns
-Array of one or more Patterns \([see schema](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-Pattern-Object-Schema) \).  If *any* of the patterns in the array find a match then one of two things happens.  If a conditions array (see below) is provided, that is then processed for further logic to determine a rule match.  If it is not provided, the rule matches
+Array of one or more Patterns \([[Pattern Object Schema]]\). If *any* of the patterns in the array find a match then one of two things happens.  If a conditions array (see below) is provided, that is then processed for further logic to determine a rule match.  If it is not provided, the rule matches
 * Example: "patterns" : [ { "pattern" : "CC_(MD2|MD4|MD5|SHA1)","type" : "regex","scope" : "code"}]
 
 ### conditions
-Optional Array of one or more Conditions \([see schema](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-Condition-Object-Schema) \) used to further analyze the code after a pattern matches, for additional details that would signify a finding. If present conditions are invoked AFTER a pattern matches code, and while with a pattern (above) a hit from any item in the array constitutes a finding, ALL conditions in the array (if present) must match to signify a finding  (patterns[above] is OR, conditions is AND).  
+Optional Array of one or more Conditions \([[Condition Object Schema]]\) used to further analyze the code after a pattern matches, for additional details that would signify a finding. If present conditions are invoked AFTER a pattern matches code, and while with a pattern (above) a hit from any item in the array constitutes a finding, ALL conditions in the array (if present) must match to signify a finding  (patterns[above] is OR, conditions is AND).  
 * Example: "conditions" : [{"pattern" :  {"pattern": "xmlns","type": "regex", "scopes": ["code"], "_comment": ""}, "negate_finding": true,"_comment": ""  } ]
 
 ### fix_its
-Optional Array of one or more Fixits \([see schema](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-FixIt-Object-Schema) \).  Defines "click to apply" fixes that convert dangerous patterns into safe ones.  Multiple fixes can be defined and the dev will be presented with a list of which one they wish to apply.  if fix_its are defined, the patterns array (see above) MUST only contain a single pattern.
+Optional Array of one or more Fixits \([[FixIt Object Schema]]\).  Defines "click to apply" fixes that convert dangerous patterns into safe ones.  Multiple fixes can be defined and the dev will be presented with a list of which one they wish to apply.  if fix_its are defined, the patterns array (see above) MUST only contain a single pattern.
 * Example: "fix_its": [{ "name": "Change to HTTPS ", "type": "regex-replace", "_comment": "", "replacement": "https:", "pattern": { "pattern": "http:", "type": "regex", "scopes": [ "code" ], "modifiers": ["i"], "_comment": "" } } ]
 
 ### _comment

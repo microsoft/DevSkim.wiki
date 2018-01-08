@@ -37,3 +37,15 @@ rules.AddDirectory("/home/user/rules);
 // faster way
 RuleSet fastRules = RuleSet.FromDirectory("/home/other/rules);
 ```
+
+### Applying Ruleset
+
+```csharp
+// Load the rules
+RuleSet rules = RuleSet.FromDirectory("/home/user/rules);
+
+// Create RuleProcessor and pass the ruleset
+RuleProcessor processor = new RuleProcessor(rules);
+
+Issue[] issues = processor.Analyze("strcpy(dest,src);", "cpp"); 
+```

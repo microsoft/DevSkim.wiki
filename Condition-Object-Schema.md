@@ -4,10 +4,10 @@ To solve that problem, DevSkim rules support an array of "Conditions" - addition
 
 ## Schema
 
-```
+```json
 {
     "pattern": type=Pattern  
-    Required Value 
+    //Required Value 
 
     "search_in": type= string (only specific values are accepted, but it isn't a traditional enum)
     Optional Value, default is "finding-region(0,0)"     

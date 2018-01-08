@@ -26,6 +26,15 @@ To solve that problem, DevSkim rules support an array of "Conditions" - addition
 String representing the pattern to match.  Usually a regular expression, but can also be a simple string The format of the pattern (`regex`, `string`, etc.) is specified by type (see below) value. Since rules are implemented in JSON, certain characters must be escaped (quotes, backslashes, etc.).
 * Example: `"pattern" : "CC_(MD2|MD4|MD5|SHA1)"`
 
+### search_in
+String representing region to search with `pattern`. To search only in in the region specified by rule `pattern` result, the value will be `finding-only`. To search lines before and after the finding use `finding-region(begin_offset,end_offset)`. The values for `begin_offset` and 'end_offset` are zero based relative to finding. Finding line is 0. Eg. `finding-region(-3,0)` means 3 lines *before* the finding. Similarly `finding-region(0,3)` refers to 3 lines *after* the finding.
+If `search_in` is omitted or left blank the finding region is limited to the line of the original finding.
+* Example: `"search_in" : "finding-region(-5,5)"`
+
+### negate_finding
+Boolean value specifying whether the successful for match for condition negates the original finding or not. For example searching for `http` should be a match unless the it is in the `xmlns` attribute. Such a rule would use `negate_finding = true`
+* Example: `"negate_finding" : true`
+
 ### _comment
 Optional string to allow the author of a rule to leave comments or notes to others reading the json file, providing a place to explain things like complicated regex logic, since the json format doesn't provide native comment syntax
 * Example: `"_comment" : "this ugly regex is a catchall for all of the banned c functions that don't otherwise have their own rule"`

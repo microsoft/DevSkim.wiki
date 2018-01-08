@@ -57,15 +57,15 @@ Short text identifier of the rule \(e.g. "Banned C function detected \(strcpy\)"
 * Example:  "name" : "Do not use broken/weak cryptographic hash algorithms"
 
 ### overrides
-Optionally, an array of ids (see above) this rule overrides.  If both this rule, and one or more of the ids in overrides fires on the same code, only this rule should be shown.  This is most often used when there is a generic catch all rule as well as a language specific rule.  For example, there is a rule that flags the string MD5 in any file.  There is also a rule to flag MD5CryptoServiceProvider specifically in .net code.  Both rules will match the same code in .net, and are the same issue.  The second rule therefore overrides the first so that they aren't both shown. 
+Optionally, an array of ids (see above) this rule overrides. If both this rule, and one or more of the ids in overrides fires on the same code, only this rule should be shown. This is most often used when there is a generic catch all rule as well as a language specific rule. For example, there is a rule that flags the string MD5 in any file. There is also a rule to flag MD5CryptoServiceProvider specifically in .net code.  Both rules will match the same code in .net, and are the same issue.  The second rule therefore overrides the first so that they aren't both shown. 
 * Example: "overrides": [ "DS197800" ]
 
 ### tags
-Array of strings representing the "sort" of rule this corresponds to, roughly analogous to CWE  heirarchy.  e.g.  "API.DangerousAPI.BannedFunction".  Can be empty.  The list of tags are documented at https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-tags
+Array of strings representing the "sort" of rule this corresponds to, roughly analogous to CWE  heirarchy. e.g.  "API.DangerousAPI.BannedFunction". Can be empty. The tags are documented in [[tags]] section.
 * Example : "tags": [ "Cryptography.HashAlgorithm.BrokenOrWeak" ]
 
 ### applies_to
-Array of strings dictating what languages/files a rule should be run on.  If absent, a rule runs on every file.  When specifying a particular file, i.e. project.json, the rule will only run on that specific file, not on all JSON files.  The list of values for various languages are documented at  https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-applies_to 
+Array of strings dictating what languages/files a rule should be run on.  If absent, a rule runs on every file.  When specifying a particular file, i.e. project.json, the rule will only run on that specific file, not on all JSON files. The list of values for various languages are documented in [[applies_to]] section. 
 * Example: "applies_to": [ "objective-c" ]
 
 ### severity
@@ -87,7 +87,7 @@ Couple sentences/Paragraph how to fix the issue.  If multiple fixits are present
 * Example: "recommendation" : "Use SHA-256 or SHA-512 instead. SHA-512 is stronger, but is more CPU intensive and generates larger output"
 
 ### rule_info
-The string name of a markdown file containing more info about the rule, e.g. DS101155.md.  This has changed from the preview version schema, which was the full URL to the markdown file on github.  Instead of providing the full URL, the base URL (e.g https://github.com/Microsoft/DevSkim/blob/master/guidance/ ) should be a setting that the user can control.  This will allow an organization to clone and customize the guidance, and point devskim at their own URL instead of always pointing to the general guidance on github.  Rules do not need unique rule_info.  For example, there may be separate rules to flag MD5 usage in various programming languages, but all pointing to the same rule info file to describe why MD5 is bad and what to replace it with.
+The string name of a markdown file containing more info about the rule, e.g. DS101155.md. This has changed from the preview version schema, which was the full URL to the markdown file on github. Instead of providing the full URL, the base URL (e.g https://github.com/Microsoft/DevSkim/blob/master/guidance/ ) should be a setting that the user can control.  This will allow an organization to clone and customize the guidance, and point devskim at their own URL instead of always pointing to the general guidance on github.  Rules do not need unique rule_info. For example, there may be separate rules to flag MD5 usage in various programming languages, but all pointing to the same rule info file to describe why MD5 is bad and what to replace it with.
 * Example: "rule_info" : "DS197800.md"
 
 ### patterns
@@ -99,7 +99,7 @@ Optional Array of one or more Conditions \([[Condition Object Schema]]\) used to
 * Example: "conditions" : [{"pattern" :  {"pattern": "xmlns","type": "regex", "scopes": ["code"], "_comment": ""}, "negate_finding": true,"_comment": ""  } ]
 
 ### fix_its
-Optional Array of one or more Fixits \([[FixIt Object Schema]]\).  Defines "click to apply" fixes that convert dangerous patterns into safe ones.  Multiple fixes can be defined and the dev will be presented with a list of which one they wish to apply.  if fix_its are defined, the patterns array (see above) MUST only contain a single pattern.
+Optional Array of one or more Fixits \([[FixIt Object Schema]]\). Defines "click to apply" fixes that convert dangerous patterns into safe ones.  Multiple fixes can be defined and the dev will be presented with a list of which one they wish to apply.  if fix_its are defined, the patterns array (see above) MUST only contain a single pattern.
 * Example: "fix_its": [{ "name": "Change to HTTPS ", "type": "regex-replace", "_comment": "", "replacement": "https:", "pattern": { "pattern": "http:", "type": "regex", "scopes": [ "code" ], "modifiers": ["i"], "_comment": "" } } ]
 
 ### _comment

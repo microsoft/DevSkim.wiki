@@ -21,7 +21,7 @@ dotnet add package Microsoft.DevSkim
 </ItemGroup>
 ```
 
-## The Workflow
+## Usage Workflow
 
 **DevSkim** library consists of two main classes, `Ruleset` collection which loads and contains rules and `RuleProcessor` which applies given rule set to a text content and returns results.
 

@@ -46,7 +46,7 @@ regular expression modifiers that can further control the behavior of the search
 * `m`: multiline search
 
 modifiers can be used with all pattern types (see above).
-* example: `"modifier" : ["i", "m"]`
+* example: `"modifiers" : ["i", "m"]`
 
 ### scopes
 **accepted values**: `code`, `html`, `comment`, `all`   

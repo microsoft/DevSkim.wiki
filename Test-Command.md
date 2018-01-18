@@ -5,7 +5,8 @@ Arguments:
   [path]  Path to rules
 
 Options:
-  -?|-h|--help  Show help information
+  -?|-h|--help   Show help information
+  -c|--coverage  Test coverage information
 ```
 
 **Test** command runs all tests for the rules in the given directory

@@ -37,7 +37,7 @@ Install DevSkim on Debian based distributions using `apt` or `dpkg`.
 wget https://github.com/Microsoft/DevSkim/releases/download/X.Y.Z/devskim-X.Y.Z_amd64.deb
 
 # Install it
-dpkg -i devskim-0.1.5_amd64.deb
+dpkg -i devskim-X.Y.Z_amd64.deb
 
 # Finish installing dependencies
 sudo apt-get install -f

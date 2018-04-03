@@ -11,14 +11,40 @@ Extract files from ZIP archive by opening the archive in file explorer and copyi
 
 # Linux
 
-## Ubuntu (xenial)
+## Ubuntu / Debian
 
 Add repository and key with the following script:
+
+### Ubuntu 16.04 (Xenial)
 
 ```console
 curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
 sudo mv microsoft.gpg /etc/apt/trusted.gpg.d/microsoft.gpg
 sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/microsoft-ubuntu-xenial-prod xenial main" > /etc/apt/sources.list.d/microsoft.list'
+```
+
+### Ubuntu 14.04 (Trusty)
+
+```console
+curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
+sudo mv microsoft.gpg /etc/apt/trusted.gpg.d/microsoft.gpg
+sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/microsoft-ubuntu-xenial-prod trusty main" > /etc/apt/sources.list.d/microsoft.list'
+```
+
+### Debian 9 (Stretch)
+
+```console
+curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
+sudo mv microsoft.gpg /etc/apt/trusted.gpg.d/microsoft.gpg
+sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/microsoft-debian-stretch-prod stretch main" > /etc/apt/sources.list.d/microsoft.list'
+```
+
+### Debian 8 (Jessie)
+
+```console
+curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
+sudo mv microsoft.gpg /etc/apt/trusted.gpg.d/microsoft.gpg
+sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/microsoft-debian-jessie-prod jessie main" > /etc/apt/sources.list.d/microsoft.list'
 ```
 
 Then update the package cache and install the package using:
@@ -27,6 +53,7 @@ Then update the package cache and install the package using:
 sudo apt-get update
 sudo apt-get install devskim
 ```
+
 
 ## Debian-based distributions
 
@@ -41,5 +68,4 @@ dpkg -i devskim-X.Y.Z_amd64.deb
 
 # Finish installing dependencies
 sudo apt-get install -f
-
 ```

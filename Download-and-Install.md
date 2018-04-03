@@ -11,9 +11,26 @@ Extract files from ZIP archive by opening the archive in file explorer and copyi
 
 # Linux
 
-## Ubuntu / Debian
+## Ubuntu (xenial, trusty)
 
-Install DevSkim on Debian/Ubuntu based distributions using `apt` or `dpkg`.
+Add repository and key with the following script:
+
+```console
+curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
+sudo mv microsoft.gpg /etc/apt/trusted.gpg.d/microsoft.gpg
+sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/vscode stable main" > /etc/apt/sources.list.d/vscode.list'
+```
+
+Then update the package cache and install the package using:
+
+```console
+sudo apt-get update
+sudo apt-get install devskim
+```
+
+## Debian-based distributions
+
+Install DevSkim on Debian based distributions using `apt` or `dpkg`.
 
 ```console
 # Download the .deb file from Github

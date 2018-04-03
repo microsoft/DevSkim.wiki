@@ -11,14 +11,14 @@ Extract files from ZIP archive by opening the archive in file explorer and copyi
 
 # Linux
 
-## Ubuntu (xenial, trusty)
+## Ubuntu (xenial)
 
 Add repository and key with the following script:
 
 ```console
 curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
 sudo mv microsoft.gpg /etc/apt/trusted.gpg.d/microsoft.gpg
-sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/vscode stable main" > /etc/apt/sources.list.d/vscode.list'
+sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/microsoft-ubuntu-xenial-prod xenial main" > /etc/apt/sources.list.d/dotnetdev.list'
 ```
 
 Then update the package cache and install the package using:

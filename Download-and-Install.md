@@ -9,6 +9,14 @@ DevSkim is available for 64-bit version of Windows only and is distributed as a 
 
 Extract files from ZIP archive by opening the archive in file explorer and copying files to destination folder.
 
+# OS X (x64)
+
+DevSkim is available for 64-bit version of OS X only and is distributed as a zip archive
+
+## ZIP Archive
+
+Extract files from ZIP archive by opening the archive in finder and copying files to destination folder.
+
 # Linux
 
 ## Ubuntu / Debian

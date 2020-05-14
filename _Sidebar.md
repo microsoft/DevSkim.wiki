@@ -3,6 +3,8 @@
 2. [[IDE]]
 3. [[Visual Studio Extension]]
 4. [[Visual Studio Code Plugin]]
+   - [[Language Client]]
+   - [[Language Server]]
 5. [[Sublime Plugin]]
 6. [[Command Line Interface]]
    - [[Download and Install]]

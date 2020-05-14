@@ -1,5 +1,3 @@
-# Visual Studio Code Plugin
-
 The DevSkim VS Code plugin is written in TypeScript running on Node.js, and implemented in two parts: a client that handles the integration and interaction with VS Code, and an out-of-process server that handles the analysis. This allows for process intensive analysis while preserving responsiveness of the IDE.  
 
 A primer for VS Code language servers can be found at <https://code.visualstudio.com/docs/extensions/example-language-server> and a primer on the protocol between the language server and client can be found at <https://microsoft.github.io/language-server-protocol/specification>.

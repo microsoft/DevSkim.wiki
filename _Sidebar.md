@@ -25,3 +25,4 @@
    - [[Sample Rule]]
 9. [[Testing Rules]]
    - [[Test File Format]]
+10. [[How to Contribute]]

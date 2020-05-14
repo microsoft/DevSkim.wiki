@@ -34,3 +34,9 @@ The rules directory within the install location contains the JSON based rules de
 This will install all of the dependencies and launch a VS Code instance for each component. Once up and running hit "ctrl+shift+b" (command+shift+b on the Mac) in the server project to build the server. The build script automatically copies the compiled server components into ../client/server, as the client needs a copy of server in order to function. Switch to the client VS Code instance, build it as well, and launch it (F5). This will run the DevSkim plugin in a new instance of VS Code set up to debug extensions.
 
 Additionally, it is necessary to copy the rules folder into the client directory. This directory contains all of the rules that DevSkim runs against the file it is analyzing.
+
+## Contributing
+
+This section is specific for the VS Code Plugin.
+
+Since this project is distributed by Microsoft in the VS Code Marketplace and Microsoft has a policy requiring review of licenses of all third party components it distributes, every NPM Module added to VS Code needs to be reviewed internally by Microsoft before distribution in the Marketplace. This will delay contributions that add a new NPM Module from appearing in the official distribution of this plugin, however a couple of things can speed up the process. NPM with no dependencies or a small dependency tree are quicker to review (the whole dependency tree needs license review), and MIT (or similar licenses) require much less review than more restrictive licenses, or custom licenses.

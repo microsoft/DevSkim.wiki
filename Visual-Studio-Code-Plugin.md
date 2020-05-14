@@ -21,11 +21,15 @@ The rules directory within the install location contains the JSON based rules de
 2. Clone the DevSkim repository
 3. Navigate to the DevSkim-VSCode-Plugin folder from a command line, and run the following commands:
     
-    > npm install
-    > cd client
-    > code .
-    > cd ../server
-    > code .
+    `npm install`
+
+    `cd client`
+
+    `code .`
+
+    `cd ../server`
+
+    `code .`
 
 This will install all of the dependencies and launch a VS Code instance for each component. Once up and running hit "ctrl+shift+b" (command+shift+b on the Mac) in the server project to build the server. The build script automatically copies the compiled server components into ../client/server, as the client needs a copy of server in order to function. Switch to the client VS Code instance, build it as well, and launch it (F5). This will run the DevSkim plugin in a new instance of VS Code set up to debug extensions.
 

@@ -1,4 +1,4 @@
-Provided rules include support for:
+Current built-in rules include support for:
 * C
 * Objective C
 * C++

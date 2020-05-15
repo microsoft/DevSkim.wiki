@@ -1,5 +1,6 @@
 ## Index
 1. [[Introduction]]
+   - [[Supported Languages]]
 2. [[IDE]]
 3. [[Visual Studio Extension]]
 4. [[Visual Studio Code Plugin]]

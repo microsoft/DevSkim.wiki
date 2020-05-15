@@ -9,8 +9,6 @@
 
 [[DevSkim tag|http://stackoverflow.com/questions/tagged/DevSkim]] on Stack Overflow for question / answers
 
-[[Blog Posts, Video & Audio]]
-
 ### Extensions
 
 ## Contributing

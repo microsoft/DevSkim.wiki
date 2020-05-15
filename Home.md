@@ -2,8 +2,6 @@
 
 [[Documentation]]
 
-[[Breaking Changes]]
-
 ## Community
 [[GitHub Issues|https://github.com/Microsoft/DevSkim/issues]] for bug and feature reporting
 

@@ -12,7 +12,7 @@ Building the CLI from source only requires an existing installation of the [.NET
 2. Navigate to your local DevSkim repository, and into the DevSkim-DotNet folder
 
     `cd c:\path\to\repos\DevSkim\DevSkim-DotNet`
-3. Build the DevSkim DLL
+3. Build the DevSkim CLI DLL
 
     `dotnet build Microsoft.DevSkim.CLI`
 

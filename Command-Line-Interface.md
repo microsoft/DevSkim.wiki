@@ -1,5 +1,5 @@
 Command Line version of DevSkim is a standalone tool that enables DevSkim to be used without any IDE.
-Simply run Devskim from a command line in Windows, Linux or Mac OS X.
+Simply run Devskim from a command line in Windows, Linux or Mac OS.
 
 ```console
 Microsoft DevSkim Command Line Interface 0.1.7

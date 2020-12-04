@@ -35,6 +35,11 @@ This will install all of the dependencies and launch a VS Code instance for each
 
 Additionally, it is necessary to copy the rules folder into the client directory. This directory contains all of the rules that DevSkim runs against the file it is analyzing.
 
+### Reference
+
+* [[Language Client]]
+* [[Language Server]]
+
 ## Contributing
 
 This section is specific for the VS Code Plugin.

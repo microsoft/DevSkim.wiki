@@ -8,7 +8,6 @@
       - [[Language Server]]
    - [[Sublime Plugin]]
 3. [[Command Line Interface]]
-   - [[Download and Install]]
    - [[Analyze Command]]
    - [[Catalogue Command]]
    - [[Pack Command]]

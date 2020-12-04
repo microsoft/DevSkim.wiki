@@ -41,7 +41,5 @@ The more information you can provide, the more likely someone will be successful
 * Provide reproducible steps, what the result of the steps was, and what you would have expected.
 * A description of what you expect to happen
 * Code that demonstrates the issue, when providing a code snippet also include it in source and not only as an image
-* Version of DevSkim and Sublime Text
-* Errors in the Sublime Text Console (View | Show Console)
 
 Don't feel bad if we can't reproduce the issue and ask for more information!

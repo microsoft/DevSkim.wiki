@@ -2,6 +2,6 @@ DevSkim is a framework of IDE plugins and language analyzers that provide inline
 
 ## Using DevSkim
 
-* [[IDE]]
+* [[IDE Extensions]]
 * [[Command Line Interface]]
 * [[API]]

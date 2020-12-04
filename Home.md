@@ -28,10 +28,5 @@ Current built-in rules include support for:
 
 Rules in DevSkim are fairly simple. The detection logic is a regular expression (based on JavaScript/C# RegEx syntax) with the ability to trigger additional patterns for further refinement after an initial match. Writing a rule for a language not in the list above is possible. For more information, see [Writing Rules](https://github.com/microsoft/DevSkim/wiki/Writing-Rules).
 
-## Community
-[[GitHub Issues|https://github.com/Microsoft/DevSkim/issues]] for bug and feature reporting
-
 ## Contributing
-* [[What can you help us out with]]
-* [[Git Workflow]]
-* [[Coding styles]]
+* [[How to Contribute]]

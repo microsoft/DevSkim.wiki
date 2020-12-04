@@ -15,10 +15,6 @@
 ## Community
 [[GitHub Issues|https://github.com/Microsoft/DevSkim/issues]] for bug and feature reporting
 
-[[DevSkim tag|http://stackoverflow.com/questions/tagged/DevSkim]] on Stack Overflow for question / answers
-
-### Extensions
-
 ## Contributing
 * [[What can you help us out with]]
 * [[Git Workflow]]

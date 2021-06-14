@@ -6,27 +6,33 @@ Arguments:
   [output]  Output file
 
 Options:
-  -?|-h|--help               Show help information
-  -f|--file-format           Output file format: [text,json,sarif]
-  -o|--output-format         Output text format
-  -s|--severity              Severity: [critical,important,moderate,practice,review]
-  -r|--rules                 Rules to use
-  -i|--ignore-default-rules  Ignore rules bundled with DevSkim
+  -?|-h|--help                  Show help information
+  -f|--file-format              Output file format: [text,json,sarif]
+  -o|--output-format            Output text format
+  -s|--severity                 Severity: [critical,important,moderate,practice,manual]
+  -g|--ignore-globs             **/.git/**,**/bin/**
+  -d|--disable-suppression      Disable suppression of findings with ignore comments
+  --disable-parallel            Disable parallel processing.
+  -r|--rules                    Rules to use. Comma delimited.
+  -i|--ignore-default-rules     Ignore rules bundled with DevSkim
+  -e|--suppress-standard-error  Suppress output to standard error
+  -c|--crawl-archives           Enable crawling into archives when processing directories.
+  -E                            Use the exit code to indicate number of issues identified.
 
 Output format options:
-    %F      file path
-    %L      start line number
-    %C      start column
-    %l      end line number
-    %c      end column
-    %I      location inside file
-    %i      match length
-    %m      match
-    %R      rule id
-    %N      rule name
-    %S      severity
-    %D      issue description
-    %T      tags(comma-separated)
+%F      file path
+%L      start line number
+%C      start column
+%l      end line number
+%c      end column
+%I      location inside file
+%i      match length
+%m      match
+%R      rule id
+%N      rule name
+%S      severity
+%D      issue description
+%T      tags(comma-separated)
 ```
 
 **Analyze** command scans the source directory for potential issues, using default or external set of rules. Detected issues in source files are displayed to **standard error output**. If not specified the default severity levels for issues are _[critical, important, moderate, practice]_.
@@ -95,4 +101,10 @@ devskim analyze /home/user/myproject results.json -f json -o %F%R
 
 # Output file name, line and column and issue name
 devskim analyze /home/user/myproject results.json -f json -o %F%L%C%N
+```
+
+### Exclude files using globs
+Use the `-g` option to specify Glob patterns to skip files with.
+```
+devskim analyze /home/user/myproject results.sarif -f sarif -g **/bin/**,**/obj/**,**/.git/**
 ```

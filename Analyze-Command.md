@@ -47,7 +47,7 @@ devskim analyze /home/user/myproject
 In order to look only for issues with certain severity (critical, important etc..) there is a `-s|--severity` switch. See the following example:
 
 ```console
-devskim analyze /home/user/myproject -s critical -s important
+devskim analyze /home/user/myproject --severity critical,important
 ```
 
 When using custom rules the `-r|--rules` switch needs to be used. Each `--rules` switch defines a directory with rules. In case of using the external rules only the `-i|--ignore-default-rules` switch is used to prevent DevSkim from loading the default set of rules.

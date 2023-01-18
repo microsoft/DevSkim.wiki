@@ -13,7 +13,7 @@ Options:
   -g|--ignore-globs             **/.git/**,**/bin/**
   -d|--disable-suppression      Disable suppression of findings with ignore comments
   --disable-parallel            Disable parallel processing.
-  -r|--rules                    Rules to use. Comma delimited.
+  -r|--rules                    Path to rules files to use. Comma delimited.
   -i|--ignore-default-rules     Ignore rules bundled with DevSkim
   -e|--suppress-standard-error  Suppress output to standard error
   -c|--crawl-archives           Enable crawling into archives when processing directories.

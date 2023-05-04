@@ -1,8 +1,8 @@
 ## DevSkim CLI
-
+This page describes the build process for DevSkim 0.8 or later.
 ### Requirements
 
-Building the CLI from source only requires an existing installation of the [.NET Core 3.1 SDK](https://dotnet.microsoft.com/). The SDK will handle installation of any dependencies during the build process.
+Building the CLI from source only requires an existing installation of the [.NET 7.0 or later SDK](https://dotnet.microsoft.com/).
 
 ### How to Build
 
@@ -12,13 +12,10 @@ Building the CLI from source only requires an existing installation of the [.NET
 2. Navigate to your local DevSkim repository, and into the DevSkim-DotNet folder
 
     `cd c:\path\to\repos\DevSkim\DevSkim-DotNet`
-3. Pack your rules. For example for the default:
-
-    `dotnet RulePacker/devskim.dll pack rules DevSkim-DotNet/Microsoft.DevSkim/Resources/devskim-rules.json`
 3. Build the DevSkim CLI DLL
 
     `dotnet build Microsoft.DevSkim.CLI`
-
+4. Run devskim `dotnet Microsoft.DevSkim.CLI\bin\debug\net7.0\devskim.dll`
 ## Visual Studio Extension
 
 WIP

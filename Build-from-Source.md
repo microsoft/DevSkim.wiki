@@ -21,5 +21,8 @@ Building the CLI from source only requires an existing installation of the [.NET
 WIP
 
 ## Visual Studio Code Plugin
+Building the VS Code Plugin requires NodeJS. 
 
-WIP
+In the `DevSkim-VsCode-Plugin` directory run 
+1. `npm i` to install dependencies
+2. `npm run pack-ext` to generate a vsix package. 

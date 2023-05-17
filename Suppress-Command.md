@@ -12,7 +12,7 @@ Arguments:
 
 Options:
   --dry-run                  Print information about files that would be changed without changing them.
-  --all                      Apply all ignore.
+  --all                      Apply all ignores.
   --files                    Comma separated list of paths to apply ignore to.
   --rules                    Comma separated list of rules to apply ignore for.
   --prefer-multiline         Prefer using multi-line formatted suppression comments. (Default: false) 

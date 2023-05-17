@@ -6,8 +6,10 @@ Usage: devskim verify [arguments] [options]
 
 Arguments:
   -r                         Comma separated list of paths to rules files to use
-  --languages                Path to custom json formatted Language file to specify languages. When specified, comments must also be specified.
-  --comments                 Path to custom json formatted Comments file to specify languages. When specified, languages must also be specified.
+  --languages                Path to custom json formatted Language file to specify languages. 
+                             When specified, comments must also be specified.
+  --comments                 Path to custom json formatted Comments file to specify languages. 
+                             When specified, languages must also be specified.
 
 Options:
   -x, --console-verbosity    Console verbosity [Verbose|Debug|Information|Warning|Error|Fatal] (Default: Information) 

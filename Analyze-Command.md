@@ -1,66 +1,49 @@
-The **Analyze** command scans the source directory for potential issues, using default or external set of rules. If the `-O` argument is provided output will be written to the provided filename. If `-O` is not provided, DevSkim will output the scan report to stdout.
+The **Analyze** command scans a source directory for potential issues, using a default or external set of rules. If the `-O` argument is provided, output will be written to the provided filename. If `-O` is not provided, DevSkim will output the scan report to stdout.
 
 ## Syntax
 
 ```console
-Usage: devskim analyze <args>
+Usage: devskim analyze [arguments] [options]
 
-  -r                            Comma separated list of paths to rules files to use
+Arguments:
+  -I, --source-code             Required. Path to a directory containing files to scan or a single file to scan.
+  -O, --output-file             Optional. Filename for result file, uses stdout if not set.
 
-  --rule-ids                    Comma separated list of rule IDs to limit analysis to
-
-  --ignore-rule-ids             Comma separated list of rule IDs to ignore
-
-  --languages                   Path to custom json formatted Language file to specify languages, when specified comments must also be specified
-
-  --comments                    Path to custom json formatted Comments file to specify languages, when specified languages must also be specified
-
-  -I, --source-code             Required. Path to a directory containing files to scan or a single file to scan
-
-  -O, --output-file             Filename for result file, uses stdout if not set.
-
-  -o, --output-format           (Default: %F:%L:%C:%l:%c [%S] %R %N) Format for output text.
-
-  -f, --file-format             (Default: sarif) Format type for output. [text|sarif]
-
-  -s, --severity                (Default: Critical Important Moderate BestPractice ManualReview) Comma-separated Severities to match
-
-  --confidence                  (Default: High Medium) Comma-separated Severities to match
-
-  -g, --ignore-globs            (Default: **/.git/** **/bin/**) Comma-separated Globs for files to skip analyzing
-
-  -d, --disable-supression      Disable comment suppressions
-
-  --disable-parallel            Disable parallel processing
-
-  -i, --ignore-default-rules    Ignore default rules
-
-  --suppress-standard-error     Suppress output to std err
-
-  -c, --crawl-archives          Analyze files contained inside of archives
-
+Options:
+  -r                            Comma separated list of paths to rules files to use.
+  --rule-ids                    Comma separated list of rule IDs to limit analysis to.
+  --ignore-rule-ids             Comma separated list of rule IDs to ignore.
+  --languages                   Path to custom json formatted Language file to specify languages. 
+                                When specified, --comments must also be specified.
+  --comments                    Path to custom json formatted Comments file to specify comments. 
+                                When specified, --languages must also be specified.
+  -o, --output-format           Format for output text. (Default: %F:%L:%C:%l:%c [%S] %R %N) 
+  -f, --file-format             Format type for output. [text|sarif] (Default: sarif) 
+  -s, --severity                Comma-separated Severities to match. 
+                                (Default: Critical, Important, Moderate, BestPractice, ManualReview) 
+  --confidence                  Comma-separated Severities to match. (Default: High, Medium) 
+  -g, --ignore-globs            Comma-separated Globs for files to skip analyzing. (Default: **/.git/**, **/bin/**) 
+  -d, --disable-supression      Disable comment suppressions.
+  --disable-parallel            Disable parallel processing.
+  -i, --ignore-default-rules    Ignore default rules.
+  --suppress-standard-error     Suppress output to stderr.
+  -c, --crawl-archives          Analyze files contained inside of archives.
   -E                            Use exit code for number of issues. Negative on error.
-
-  --base-path                   Specify what path to root result URIs in Sarif results with. When not set will generate paths relative to the source directory (or directory containing the source file specified)
-
+  --base-path                   Specify what path to root result URIs in Sarif results with. When not set, 
+                                will generate paths relative to the source directory (or directory containing
+                                the source file specified).
   --absolute-path               Output absolute paths (overrides --base-path).
-
-  --suppress-error              Don't output to stderr
-
+  --suppress-error              Don't output to stderr.
   --skip-git-ignored-files      Set to skip files which are ignored by .gitignore. Requires git to be installed.
-
   --skip-excerpts               Set to skip gathering excerpts and samples to include in the report.
-
-  --help                        Display this help screen.
-
+  --help                        Display help information.
   --version                     Display version information.
 ```
 
 ## Example
 
 ```console
-# Easiest way to scan
-devskim analyze -I /home/user/myproject
+devskim analyze -I /path/to/myproject/src/
 ```
 
 ## Custom rules and severity

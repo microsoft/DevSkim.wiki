@@ -5,8 +5,6 @@ The CLI can be downloaded from the [Releases page](https://github.com/microsoft/
 
 
 ```console
-Microsoft DevSkim Command Line Interface 1.0.0
-
 Usage: devskim [options] [command]
 
 Options:

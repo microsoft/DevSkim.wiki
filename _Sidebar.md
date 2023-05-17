@@ -13,7 +13,6 @@
    - [[Test Command]]
    - [[Verify Command]]
 - [[API]]
-   - [[Reference]]
 - [[Writing Rules]]
    - [[Rule Object Schema]]
    - [[applies_to]]

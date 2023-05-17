@@ -1,17 +1,27 @@
+The **Verify** command verifies the syntax and consistency of the rules in the given directory. This command is useful when authoring new rules.
+
+## Syntax
 ```console
 Usage: devskim verify [arguments] [options]
 
 Arguments:
-  [path]  Path to rules
+  -r                         Comma separated list of paths to rules files to use
+  --languages                Path to custom json formatted Language file to specify languages. When specified, comments must also be specified.
+  --comments                 Path to custom json formatted Comments file to specify languages. When specified, languages must also be specified.
 
 Options:
-  -?|-h|--help  Show help information
+  -x, --console-verbosity    Console verbosity [Verbose|Debug|Information|Warning|Error|Fatal] (Default: Information) 
+  --disable-console          Disable console output of logging messages. (Default: false) 
+  -v, --log-file-level       Log file level [Verbose|Debug|Information|Warning|Error|Fatal] (Default: Error) 
+  -l, --log-file-path        Log file path. If not set, will not log to file.
+  --help  Show help information
 ```
 
-**Verify** command verifies syntax and consistency of the rules in the given directory. This command is useful when authoring new rules.
+## Example
 
 ```console
-devskim verify /home/user/my/rules/
+devskim verify -r /path/to/my/rules/
 ```
 
-More information about rule authoring: [[Writing Rules]]
+### References
+- [[Writing Rules]]

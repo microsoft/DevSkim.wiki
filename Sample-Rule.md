@@ -1,12 +1,14 @@
-Following rule demonstrates all the features of DevSkim rule format.
+The following rule example demonstrates the DevSkim rule format.
 
-## Description
+## Rule Description
 
-The rule is detecting unsafe content being generated as an output in PHP. Typically form variables that are being displayed on the web page without proper HTML encoding. For example `echo($_POST["name"])` is considered unsafe, because the user controlled variable `name` can contain malicious HTML/JavaScript content. Such content can be used in [Cross Site Scripting](https://www.owasp.org/index.php/Cross-site_Scripting_(XSS)) attacks.
+The rule detects unsafe content being generated as an output in PHP, such as form input variables that are displayed on the web page without proper HTML encoding. For example, `echo($_POST["name"])` is considered unsafe because the user-controlled variable `name` can contain malicious HTML/JavaScript content. Such content can be abused in [Cross-Site Scripting Attacks (XSS)](https://www.owasp.org/index.php/Cross-site_Scripting_(XSS)).
 
-Notice that the rule is conditioned and is not being triggered when the variable is properly encoded. For example `echo(htmlentities($_POST["name"]))` is considered safe, because the function `htmlentities` will safely escape all HTML content in the variable.
+Notice that the rule conditions prevent it from being triggered when a variable is properly encoded. For example, `echo(htmlentities($_POST["name"]))` is considered safe, because the function `htmlentities` will safely escape all HTML content in the variable.
 
-The `htmlentities` function is also offered by one of the `fix_its` records in the rule.
+The rule contains fix-it records, such as using the `htmlentities` function to properly encode the variable before displaying it on the web page.
+
+## Rule Example
 
 ```json
 {

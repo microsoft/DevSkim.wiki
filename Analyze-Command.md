@@ -50,7 +50,7 @@ devskim analyze -I /home/user/myproject/src/
 
 To use custom rules, use the `-r` option to provide a comma separated list of either directories containing rule files, or individual rule files. To use only custom rules, you must specify `--ignore-default-rules`.
 
-For languages that DevSkim does not natively support, you can create rules by providing custom `languages.json` and `comments.json` files. These are paired and must always be provided together, or not at all.
+For languages that DevSkim does not natively support, you can add rules by providing custom `languages.json` and `comments.json` files. These files are always paired and must be provided together, or not at all.
 
 ### Examples
 
@@ -76,9 +76,9 @@ To look only for issues with particular severity (e.g. critical, important, etc.
 devskim analyze /home/user/myproject --severity critical,important
 ```
 
-## Output file and format
+## Output File and Format
 
-DevSkim scan results can be stored in a file in several formats [text, json, [sarif](https://rawgit.com/sarif-standard/sarif-spec/master/Static%20Analysis%20Results%20Interchange%20Format%20(SARIF).html)], the default format is Sarif.
+DevSkim scan results can be stored in text, json, and [sarif](https://rawgit.com/sarif-standard/sarif-spec/master/Static%20Analysis%20Results%20Interchange%20Format%20(SARIF).html) file formats. The default format is Sarif.
 
 ```console
 # Scan and output Sarif
@@ -91,9 +91,11 @@ devskim analyze /home/user/myproject results.txt -f text
 devskim analyze /home/user/myproject results.txt -f json
 ```
 
-### Custom output format
+## Custom Output Format
 
-If the output format is `text` it can be customized using the `-o|--output-format` switch.
+Text and JSON output formats can be cusotomized with the `-o|--output-format` switch.
+
+### Text
 
 ```console
 # Output file name and issue number 
@@ -103,10 +105,12 @@ devskim analyze /home/user/myproject results.txt -f text -o "%F [%R]"
 devskim analyze /home/user/myproject results.txt -f text -o "%F:%L:%C - %N"
 
 # Output into .csv file
-devskim analyze /home/user/myproject results.txt -f text -o "%F,%L,%C,%R"
+devskim analyze /home/user/myproject results.csv -f text -o "%F,%L,%C,%R"
 ```
 
-When using `json` format, the `--output-format` switch is used to specify the list of json object properties
+### JSON
+
+When using the `json` format, the `--output-format` switch is used to specify the list of json object properties.
 
 ```console
 # Output file name and issue number 
@@ -116,8 +120,9 @@ devskim analyze /home/user/myproject results.json -f json -o %F%R
 devskim analyze /home/user/myproject results.json -f json -o %F%L%C%N
 ```
 
-### Exclude files using globs
-Use the `-g` option to specify Glob patterns to skip files with.
-```
+## Exclude Files
+Use the `-g` option to specify Glob patterns for identifying files to skip.
+
+```console
 devskim analyze /home/user/myproject results.sarif -f sarif -g **/bin/**,**/obj/**,**/.git/**
 ```

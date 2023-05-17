@@ -65,7 +65,7 @@ This page describes the build processes for DevSkim version 0.8 or later.
 
 4. Set `Microsoft.DevSkim.VisualStudio` as your startup project
 
-5. Run/build/debug as desired
+5. Run / build / debug as desired
 
 #### Via Command Line
 

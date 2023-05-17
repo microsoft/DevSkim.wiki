@@ -1,14 +1,26 @@
-DevSkim is a framework of IDE plugins and language analyzers that provide inline security analysis in the dev environment as the developer writes code. It is designed to work with multiple IDEs (VS, VS Code, Sublime Text, etc.) or as a standalone command line interface, and has a flexible rule model that supports multiple programming languages. The idea is to give the developer notification as they are introducing a security vulnerability in order to fix the issue at the point of introduction, and to help build awareness for the developer.
+DevSkim is a powerful framework of IDE plugins and language analyzers that provides inline security analysis in the development environment as the developer writes code. It is designed to work with Visual Studio and Visual Studio Code, or as a standalone command-line interface. The framework is built to give developers notifications as they introduce security vulnerabilities, allowing them to fix the issue at the point of introduction and build awareness for secure coding practices.
+
+DevSkim's detection logic is based on regular expressions (using JavaScript/C# RegEx syntax) and can trigger additional patterns for further refinement after an initial match. Writing a rule for a language not currently supported is possible. For more information, see [[Writing Rules]].
+
+If you want to build DevSkim from source, check out the [[Build from Source]] page. To contribute to the project, see [[How to Contribute]].
 
 ## Using DevSkim
+DevSkim can be used in various ways, including:
+
 * [[IDE Extensions]]
+    *  DevSkim integrates with popular IDEs such as Visual Studio and Visual Studio Code to provide inline security analysis as you write code.
 * [[Command Line Interface]]
+    * DevSkim can be used as a standalone command-line interface to scan code for security vulnerabilities.
 * [[API]]
+    * DevSkim provides an API that can be used to integrate security analysis into your own applications.
 * [[Writing Rules]]
+    * DevSkim's detection logic is based on regular expressions, and you can write your own rules for languages not currently supported.
 * [[Testing Rules]]
+    * DevSkim provides a testing framework to help you test your rules.
 
 ## Supported Languages
-Current built-in rules include support for:
+DevSkim currently includes built-in rules for the following languages:
+
 * C
 * Objective C
 * C++
@@ -25,11 +37,3 @@ Current built-in rules include support for:
 * SQL
 * Swift
 * Visual Basic
-
-Rules in DevSkim are fairly simple. The detection logic is a regular expression (based on JavaScript/C# RegEx syntax) with the ability to trigger additional patterns for further refinement after an initial match. Writing a rule for a language not in the list above is possible. For more information, see [Writing Rules](https://github.com/microsoft/DevSkim/wiki/Writing-Rules).
-
-## Build from Source
-* [[Build from Source]]
-
-## Contributing
-* [[How to Contribute]]

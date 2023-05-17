@@ -1,3 +1,7 @@
+The **Analyze** command scans the source directory for potential issues, using default or external set of rules. If the `-O` argument is provided output will be written to the provided filename. If `-O` is not provided, DevSkim will output the scan report to stdout.
+
+## Syntax
+
 ```console
 Usage: devskim analyze <args>
 
@@ -52,7 +56,7 @@ Usage: devskim analyze <args>
   --version                     Display version information.
 ```
 
-**Analyze** command scans the source directory for potential issues, using default or external set of rules. If the `-O` argument is provided output will be written to the provided filename. If `-O` is not provided, DevSkim will output the scan report to stdout.
+## Example
 
 ```console
 # Easiest way to scan

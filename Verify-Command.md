@@ -16,7 +16,7 @@ Options:
   --disable-console          Disable console output of logging messages. (Default: false) 
   -v, --log-file-level       Log file level [Verbose|Debug|Information|Warning|Error|Fatal] (Default: Error) 
   -l, --log-file-path        Log file path. If not set, will not log to file.
-  --help  Show help information
+  --help                     Show help information
 ```
 
 ## Example

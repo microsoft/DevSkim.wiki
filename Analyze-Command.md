@@ -121,6 +121,7 @@ devskim analyze /home/user/myproject results.json -f json -o %F%L%C%N
 ```
 
 ## Exclude Files
+
 Use the `-g` option to specify Glob patterns for identifying files to skip.
 
 ```console

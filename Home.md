@@ -1,6 +1,6 @@
 DevSkim is a powerful framework of IDE plugins and language analyzers that provides inline security analysis in the development environment as the developer writes code. It is designed to work with Visual Studio and Visual Studio Code, or as a standalone command-line interface. The framework is built to give developers notifications as they introduce security vulnerabilities, allowing them to fix the issue at the point of introduction and build awareness for secure coding practices.
 
-DevSkim's detection logic is based on regular expressions (using JavaScript/C# RegEx syntax) and can trigger additional patterns for further refinement after an initial match. Writing a rule for a language not currently supported is possible. For more information, see [[Writing Rules]].
+DevSkim's detection logic is based on regular expressions (using JavaScript/C# RegEx syntax) and can trigger additional patterns for further refinement after an initial match. Writing rules for a language not currently supported is possible. For more information, see [[Writing Rules]].
 
 If you want to build DevSkim from source, check out the [[Build from Source]] page. To contribute to the project, see [[How to Contribute]].
 
@@ -37,3 +37,5 @@ DevSkim currently includes built-in rules for the following languages:
 * SQL
 * Swift
 * Visual Basic
+
+Writing rules for a language not currently supported is possible. For more information, see [[Writing Rules]].

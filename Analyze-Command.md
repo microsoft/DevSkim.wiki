@@ -40,21 +40,19 @@ Options:
   --version                     Display version information.
 ```
 
-## Example
+### Example
 
 ```console
-devskim analyze -I /path/to/myproject/src/
+devskim analyze -I /home/user/myproject/src/
 ```
 
-## Custom rules and severity
+## Custom Rules
 
-In order to look only for issues with certain severity (critical, important etc..) there is a `-s|--severity` switch. See the following example:
+To use custom rules, use the `-r` option to provide a comma separated list of either directories containing rule files, or individual rule files. To use only custom rules, you must specify `--ignore-default-rules`.
 
-```console
-devskim analyze /home/user/myproject --severity critical,important
-```
+For languages that DevSkim does not natively support, you can create rules by providing custom `languages.json` and `comments.json` files. These are paired and must always be provided together, or not at all.
 
-To use custom rules, use the `-r` argument to provide a comma separated list of either directories containing rule files or individual rule files.  To use only custom rules, make sure to specify `--ignore-default-rules`.
+### Examples
 
 ```console
 # use default rules AND custom rules
@@ -62,9 +60,21 @@ devskim analyze /home/user/myproject -r /my/rules/directory -r /my/other/rules
 
 # use only custom rules
 devskim analyze /home/user/myproject -r /my/rules/directory -r /my/other/rules -i
+
+# use custom languages and comments files
+devskim analyze /home/user/myproject -r /my/rules/directory \
+    --languages /my/rules/directory/languages.json --comments /my/rules/directory/comments.json
 ```
 
-If your rules cover a language that DevSkim does not natively support you can add support for detecting comments and create rules for a language by specifying custom `languages.json` and `comments.json` files.  These are paired and must always either both or neither be provided.
+## Custom Severity
+
+To look only for issues with particular severity (e.g. critical, important, etc.), use the `-s|--severity` option.
+
+### Example
+
+```console
+devskim analyze /home/user/myproject --severity critical,important
+```
 
 ## Output file and format
 

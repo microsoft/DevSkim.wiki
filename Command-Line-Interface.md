@@ -1,29 +1,33 @@
-Command Line version of DevSkim is a standalone tool that enables DevSkim to be used without any IDE.
-Simply run Devskim from a command line in Windows, Linux or Mac OS.
+The DevSkim CLI (Command Line Interface) is a standalone tool that enables DevSkim to be used without an IDE.
+Simply run DevSkim from a command line in Windows, Linux, or Mac OS.
+
+The CLI can be downloaded from the [Releases page](https://github.com/microsoft/DevSkim/releases) or from [Nuget](https://www.nuget.org/packages/Microsoft.CST.DevSkim.CLI).
+
 
 ```console
-Microsoft DevSkim Command Line Interface 0.1.7
+Microsoft DevSkim Command Line Interface 1.0.0
 
 Usage: devskim [options] [command]
 
 Options:
-  -?|-h|--help  Show help information
-  -v|--version  Show version information
+  --help     Show help information
+  --version  Show version information
 
 Commands:
-  analyze    Analyze source code
-  catalogue  Create csv file catalogue of rules
-  pack       Pack rules into a single file
-  test       Run tests for rules
-  verify     Verify integrity and syntax of rules
+  analyze    Analyze source code using DevSkim
+  fix        Apply fixes from a Sarif
+  verify     Verify rule validity
+  suppress   Suppress issues identified in a DevSkim Sarif
+  help       Display more information on a specific command.
+  version    Display version information.
 
 Use "devskim [command] --help" for more information about a command.
 ```
+
 ## Commands
 
-Command Line Interface provides list of commands to be used:
  - [[Analyze Command]]
- - [[Catalogue Command]]
- - [[Pack Command]]
- - [[Test Command]]
+ - [[Fix Command]]
  - [[Verify Command]]
+ - [[Suppress Command]]
+ 

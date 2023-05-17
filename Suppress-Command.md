@@ -33,5 +33,5 @@ Options:
 ## Example
 
 ```console
-devskim suppress -I /path/to/myproject/src/ -O /path/to/myproject/DevSkim.sarif
+devskim suppress -I /home/user/myproject/src/ -O /home/user/myproject/DevSkim.sarif
 ```

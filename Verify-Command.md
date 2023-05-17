@@ -24,7 +24,7 @@ Options:
 ## Example
 
 ```console
-devskim verify -r /path/to/my/rules/
+devskim verify -r /home/user/myrules/
 ```
 
 ### References

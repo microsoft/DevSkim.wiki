@@ -26,5 +26,5 @@ Options:
 ## Example
 
 ```console
-devskim fix -I /path/to/myproject/src/ -O /path/to/myproject/DevSkim.sarif
+devskim fix -I /home/user/myproject/src/ -O /home/user/myproject/DevSkim.sarif
 ```

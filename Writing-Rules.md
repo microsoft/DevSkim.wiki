@@ -24,3 +24,7 @@ See [[Sample Rule]] for a detailed rule sample.
 ## API
 
 The [[API]] page provides a complete view of the Rule structure.
+
+## Reference
+
+- [[Testing Rules]]

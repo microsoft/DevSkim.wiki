@@ -1,4 +1,4 @@
-Within a DevSkim rule, optional `fix_its` define logic for converting vulnerable code into safe code using patterns to identify the specific code to change.
+Within a DevSkim rule, optional `fix_its` define logic for converting vulnerable code into safe code by using patterns to identify the specific code to change.
 
 ## Schema
 

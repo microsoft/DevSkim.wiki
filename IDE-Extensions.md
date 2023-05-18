@@ -1,5 +1,7 @@
 As a developer, you may unknowingly introduce security issues while coding. DevSkim is a tool that flags these issues and calls attention to them with errors or warnings, depending on the severity. When you mouse over the issue, DevSkim shows a description of the problem and how to address it, along with a link to more information.
 
+## Fix Its
+
 For some issues, one or more safe alternatives are available in the lightbulb menu, allowing you to fix the issue with just a few mouse clicks. For issues where the alternative has different parameters than the unsafe API that is called out, DevSkim provides additional guidance. For example, when DevSkim replaces `gets()` with `fgets()`, it cues that you need to provide the size of the buffer.
 
 ## Suppressions

@@ -1,6 +1,17 @@
-Rules in DevSkim are fairly simple, relative to other analysis engines. The detection logic is a regular expression (based on JavaScript/C# based RegEx syntax) with the ability to then trigger additional patterns after an initial match to get further refinement.
+DevSkim's detection logic is based on regular expressions (using JavaScript/C# RegEx syntax) and can trigger additional patterns for further refinement after an initial match. Writing rules for a language not currently supported is possible.
 
-Rules files are in JSON, and consist of a high level [Rule object](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-Rule-Object-Schema), that in turn contains an array of one or more [Pattern object](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-Pattern-Object-Schema) (which defines the regular expression used for an initial match), and optionally contains arrays of one or more [Condition objects](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-Condition-Object-Schema) (additional patterns that also need to be met) and [Fix_it objects](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-FixIt-Object-Schema) (logic to change a dangerous pattern into a safe one).
+## Rule Anatomy
 
-The built in rules that are published with DevSkim can be found  [in this Github repo](https://github.com/Microsoft/DevSkim/tree/master/rules/default/security), and for people who learn by looking at real world examples, that's a good place to start.  For step by step details on writing a rule [The Example Rule Wiki Entry](https://github.com/Microsoft/DevSkim/wiki/Writing-Rules:-An-Example-Rule) is a good reference.  It walks through creating a rule to spot a XSS code pattern in PHP.
+Rules files are written in JSON. They consist of a high level `rule` object containing an array of `pattern` objects, which define regular expressions used for an initial match.
 
+Patterns may also define an array of `condition` objects with additional patterns that must all be satisifed to verify a finding. 
+
+Lastly, patterns may define `fix_its` which contain logic to convert vulnerable code into safe code.
+
+## Default Rules
+
+The built in rules that are published with DevSkim can be found  [in the DevSkim repository](https://github.com/Microsoft/DevSkim/blob/main/rules/default). 
+
+## Sample Rule
+
+See [[Sample Rule]] for more information.

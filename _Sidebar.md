@@ -3,8 +3,6 @@
 - [[IDE Extensions]]
    - [[Visual Studio Extension]]
    - [[Visual Studio Code Extension]]
-      - [[Language Client]]
-      - [[Language Server]]
    - [[Sublime Plugin]]
 - [[Command Line Interface]]
    - [[Analyze Command]]

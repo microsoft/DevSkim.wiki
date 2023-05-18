@@ -20,6 +20,5 @@
    - [[Condition Object Schema]]
    - [[FixIt Object Schema]]
 - [[Testing Rules]]
-   - [[Test File Format]]
 - [[Build from Source]]
 - [[How to Contribute]]

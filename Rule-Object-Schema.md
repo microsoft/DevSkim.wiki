@@ -22,7 +22,7 @@ Each rules file is an array of Rule objects, conforming to the following schema:
 }
 ```
 
-### Example
+### Sample
 
 See [[Sample Rule]]
 

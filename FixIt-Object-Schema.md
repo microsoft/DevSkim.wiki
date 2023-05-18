@@ -1,45 +1,77 @@
-The `FixIt` defines logic to convert the vulnerable code into safe code, with the pattern defining the specific code that should be changed.
+Within a DevSkim rule, the `Fix_It` defines logic for converting vulnerable code into safe code using a pattern that identifies the specific code to change.
 
-```
+## Schema
+
+```json
 {
-    "name": type=string
-    Required balue
-    
-    "type": type=string
-    Optiona value, default is "regex-replace"
-    
-    "pattern": type=Pattern 
-    Required Value
-        
-    "replacement": "htmlentities($1)",    
-    Required value
-    
-    "_comment": type=string,
-    Optional Value      
+    "name": type=string,         // Required 
+    "type": type=string,         // Optional, default "regex-replace" 
+    "pattern": type=Pattern,     // Required
+    "replacement": type=string,  // Required
+    "_comment": type=string      // Optional
 }
 ```
 
-## Definitions of each Key/Value Pair
+## Example
+
+```json
+// from rule "DS163877 - XSS: Do not echo unencoded GET/POST/COOKIE values"
+"fix_its": [
+    {
+        "name": "HTML Entity encode the data",
+        "type": "regex-replace",
+        "_comment": "",
+        "replacement": "htmlentities($1)",
+        "pattern": {
+            "pattern": "(\\$_(POST|GET|REQUEST|COOKIE)\\[.*\\])",
+            "type": "regex",
+            "scopes": [
+                "code"
+            ],
+            "_comment": ""
+        }
+    }
+]
+```
+
+## Definitions
 
 ### name
-Human understandable identifier for the fix it. This value gets displayed in the IDE specifying the action invoking the fixit performs. 
-* Example: `"name" : "Replace with SHA-256"`
+
+The human understandable identifier for the `Fix_It`. The value describes the action the `Fix_It` performs, and is displayed in the IDE lightbulb menu when a `pattern` match is found.
+
+- Example: `"name" : "Replace with SHA-256"`
 
 ### type 
-The type of replacement performed, and by extension, what form the "replace" value (see below) should take.  Possible enum values are `regex-replace`, which allows for a replacement regular expression with numbered capture group values, and `string-replace` which does a straight swap of the code specified in the pattern with the replace value. 
-* Example: "type" : "regex-replace" 
+
+The type of replacement performed, and by extension, what form the `replacement` value (see below) should take.
+
+Accepted values are `regex-replace`, which allows for a regular expression with numbered capture group values, and `string-replace`, which does a straight swap of the matched code with the `replacement` value. 
+
+* Example: `"type" : "regex-replace"`
 
 ### pattern 
-A `Pattern` that identifies the code that should be replaced with the `replacement` value.  If the `Fix_It` specifies a type of `regex-replace`, the pattern should be of either type `regex` or `regex_word`, and probably should use capture groups to allow values from the matched code to be used in the `replacement` string. 
-* Example: `"pattern" : { "pattern" : "CC_(MD2|MD4|MD5|SHA1)", 
-"type" : "regex", 
-"scope" : "code" 
-}`
+
+The `Pattern` that identifies the code to be replaced with the `replacement` value (see below).  If the `Fix_It` specifies a type of `regex-replace`, the pattern must be of type `regex` or `regex_word`, and should consider using capture groups to allow values from the matched code to be used in the `replacement` value. 
+
+Example: 
+
+```json
+"pattern" : { 
+    "pattern" : "CC_(MD2|MD4|MD5|SHA1)", 
+    "type" : "regex", 
+    "scope" : "code" 
+}
+```
 
 ### replacement 
-Text or pattern to insert when the user invokes the "fix it".  if `type` is `regex-replace`, replace can be a regex replacement pattern that uses numeric capture group identifiers to include parts of code flagged by the pattern 
+
+The text or pattern to insert when the user invokes the `Fix_It`. If `type` is `regex-replace`, then `replacement` can be a regex pattern that may use numeric capture group identifiers to include parts of the code matched by the pattern.
+
 * Example: `"replacement" : "htmlentities($1)"`
 
 ### _comment 
-Optional string to allow the author of a rule to leave comments or notes to others reading the json file, providing a place to explain things like complicated regex logic, since the json format doesn't provide native comment syntax 
-* Example: '"_comment" : "objective-c specific fixits"'
+
+An optional string allowing the author of a rule to leave comments or notes for future viewers of the json file. This provides a place to explain details such as complicated regex logic, since the json format does not provide native comment syntax.
+
+* Example: `"_comment" : "objective-c specific fixits"`

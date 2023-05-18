@@ -15,7 +15,7 @@ Within a DevSkim rule, optional `Fix_It`s define logic for converting vulnerable
 ## Example
 
 ```json
-// from rule "DS163877 - XSS: Do not echo unencoded GET/POST/COOKIE values"
+// excerpt from rule "DS163877 - XSS: Do not echo unencoded GET/POST/COOKIE values"
 "fix_its": [
     {
         "name": "HTML Entity encode the data",

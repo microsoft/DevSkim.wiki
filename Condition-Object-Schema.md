@@ -55,9 +55,9 @@ To apply the pattern to all code five lines prior to the initial match, plus the
 
 ### negate_finding (Optional)
 
-If set to `true`, this specifies that if the conditional `pattern` matches, the finding should be invalidated (i.e., the condition is really `!pattern`, or in other words, the conditional `pattern` must not produce a match). 
+If absent, the default value is `false`, which specifies that if the conditional `pattern` produces a match, the finding will be considered valid.
 
-If absent, the default value is `false` (i.e. the conditional `pattern` must produce a match).
+If set to `true`, this specifies that if the conditional `pattern` produces a match, the finding should be invalidated (i.e. the condition is actually `!pattern`). 
 
 - Example: `"negate_finding" : true`
 

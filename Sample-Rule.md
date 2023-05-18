@@ -1,4 +1,4 @@
-The following rule example demonstrates the DevSkim rule format.
+The following rule sample demonstrates the DevSkim rule format.
 
 ## Rule Description
 
@@ -8,7 +8,7 @@ Notice that the rule conditions prevent it from being triggered when a variable 
 
 The rule contains fix-it records, such as using the `htmlentities` function to properly encode the variable before displaying it on the web page.
 
-## Rule Example
+## Rule Sample
 
 ```json
 {

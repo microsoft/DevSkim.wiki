@@ -63,7 +63,7 @@ An array of strings defining the "categories" this rule corresponds to, roughly 
 
 ### applies_to (Optional)
 
-An array of strings defining which languages or files a rule applies to (and runs against). If absent, the rule applies to every file.  When specifying a single file, e.g. project.json, the rule will only apply to that specific file.
+An array of strings defining which languages or files a rule applies to (and runs against). If absent, the rule applies to every file. When specifying a single file, such as project.json, the rule will only apply to that specific file.
 
 See [[applies_to]] for more information.
 

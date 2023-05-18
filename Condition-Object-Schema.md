@@ -1,46 +1,68 @@
-There are a number of code patterns that are only considered vulnerable if additional conditions either are, or are not true.  For example writing an html response that echoes input from an html request is dangerous, but only if that input is not encoded (or properly validated, but that is much more difficult and generally not advised).  Writing a single pattern that both finds a vulnerable pattern AND additional context for that pattern to determine if it is safe or dangerous can be very challenging, especially if that additional context appears on previous or subsequent lines of code.
-
-To solve that problem, DevSkim rules support an array of "Conditions" - additional patterns that either must be, or must not be present in order to consider the original pattern dangerous.  When a pattern from the base Rule object finds a match, the pattern from each condition is run.  If, and only if, *every* condition is met (whether that condition is "this pattern MUST be there" or "this pattern must NOT be there") is the original matched code considered vulnerable and marked as a find.  In the base rule, the array of patterns is a logical OR - if any of the patterns in the base rule matches that starts of the logic to mark something as a finding (contigent on the conditions, if present, also being met).  Whereas in the base rule the array of conditions is a logical AND - every single one of them must be fulfilled in order to consider the matched code a finding.
+Often, code patterns are only vulnerable if certain conditions are satisfied. For example, writing an HTML response that echoes input from an HTML request is dangerous, but only if the input is not encoded. To accomodate this, DevSkim rules support an array of `conditions` that must all be satisfied for a finding to be considered valid. When a `pattern` from a `rule` object finds a match, the `patterns` from each `condition` are invoked. If all conditions are satisfied, the finding is considered valid.
 
 ## Schema
 
-```
+```yaml
 {
-    "pattern": type=Pattern  
-    Required Value 
-
-    "search_in": type=string (only specific values are accepted, but it isn't a traditional enum)
-    Optional Value, default is "finding-region(0,0)"     
-
-    "negate_finding": type=boolean
-    Optional Value, default is false 
-
-    "_comment": type=string  
-    Optional Value  
+    "pattern": type=Pattern           // Required
+    "search_in": type=string          // Optional, default is "finding-region(0,0)"     
+    "negate_finding": type=boolean    // Optional, default is false
+    "_comment": type=string           // Optional
 }
 ```
 
-## Definitions of each Key/Value Pair
+## Definitions
 
-### pattern
-A clarifying pattern to run after the pattern in the root rule finds a match.  This pattern either MUST match (if `negate_finding` [see below] is absent or false), or MUST NOT match (if negate_finding is true)  for the finding designated by the root rule pattern to be valid 
-* Example: `"pattern" : { "pattern" : "CC_(MD2|MD4|MD5|SHA1))", 
-"type" : "regex", 
-"scopes" : ["code"] 
-}`
+### pattern (Required)
 
-### search_in
-String, directing where the pattern in the condition should be run. Two formats are accepted:
+A conditional pattern to run after the base rule pattern finds a match. 
 
-`finding-only`: the pattern should only be run against the code originally matched by the root rule's pattern 
+- Example:
+```json
+"pattern": 
+{
+    "pattern" : "CC_(MD2|MD4|MD5|SHA1))", 
+    "type" : "regex", 
+    "scopes" : ["code"] 
+}
+```
 
-`finding-region(<integer>,<integer>)`: the _<integer>_ values are line numbers relative to the line of code the root rule pattern matched (inclusive).  Negative integers mean lines BEFORE the finding, 0 means line OF finding, and positive values are lines after the finding.  the pattern should be applied to all of the code in the region specified.  For example, `finding-region(-5,0)` designates that the pattern should apply to all code in the five lines prior to the finding up to and including the line the finding is on.  To exclude the line the finding is on, finding-region(-5,-1) should be used.  `fidning-region(-5,5)` applies the pattern to the swath of code five lines prior to the finding, through five lines after the finding.   
-* Example: `"search_in" : "finding-region(-5,5)"`
+### search_in (Optional)
 
-### negate_finding
-If set to true, specifies that if the pattern of the condition matches, the finding should be invalidated (i.e., the condition is really `!pattern`). Optional, and the default value if absent is `false` (i.e. the pattern needs to be present, as opposed to the pattern needs to be absent) 
-* Example: `"negate_finding" : true`
+A string defining where the conditional pattern should be run. 
 
-### _comment
-Optional string to allow the author of a rule to leave comments or notes to others reading the json file, providing a place to explain things like complicated regex logic, since the json format doesn't provide native comment syntax
-* Example: `"_comment" : "this ugly regex is a catchall for all of the banned c functions that don't otherwise have their own rule"`
+Two formats are accepted:
+
+#### `finding-only`
+
+The conditional pattern should only be applied to the initial matched text from the base rule pattern.
+
+#### `finding-region(<integer>,<integer>)`
+
+The \<integer\> values represent line number boundaries to be searched (inclusive), relative to the initial match from the base rule pattern. The conditional pattern will be applied to all code in the region specified.
+
+- Negative values search lines before the initial match.
+- 0 searches the same line as the initial match. 
+- Positive values search lines after the initial match.
+
+For example, `finding-region(-5,0)` designates that the pattern should apply to all code in the five lines prior to the iniital match, up to and including the line the initial match is on.
+
+To exclude the line the finding is on, `finding-region(-5,-1)` would be used instead.  
+
+To apply the pattern to all code five lines prior to the initial match, plus the exact line of the initial match, plus all code five lines after the initial match, `finding-region(-5,5)` would be used.
+
+- Example: `"search_in" : "finding-region(-5,5)"`
+
+### negate_finding (Optional)
+
+If set to `true`, this specifies that if the conditional pattern matches, the finding should be invalidated (i.e., the condition is really `!pattern`, or in other words, the `pattern` must not produce a match). 
+
+If absent, the default value is `false` (i.e. the pattern must produce a match).
+
+- Example: `"negate_finding" : true`
+
+### _comment (Optional)
+
+A string allowing the author of a rule to leave comments or notes for future viewers of the json file. This provides a place to explain details such as complicated regex logic, since the json format does not provide native comment syntax.
+
+- Example: `"_comment" : "overriding default MD5 rule to provide objective-c specific fixits"`

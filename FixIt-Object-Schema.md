@@ -2,7 +2,7 @@ Within a DevSkim rule, optional `fix_its` define logic for converting vulnerable
 
 ## Schema
 
-```
+```yaml
 {
     "name": type=string,         // Required 
     "type": type=string,         // Optional, default "regex-replace" 
@@ -14,7 +14,7 @@ Within a DevSkim rule, optional `fix_its` define logic for converting vulnerable
 
 ## Example
 
-```javascript
+```yaml
 // excerpt from rule "DS163877 - XSS: Do not echo unencoded GET/POST/COOKIE values"
 "fix_its": [
     {

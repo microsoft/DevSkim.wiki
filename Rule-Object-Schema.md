@@ -4,7 +4,7 @@ Each rules file is an array of Rule objects, conforming to the following schema:
 
 ```yaml
 {
-    "id" : type=string,                      // Required, unique
+    "id": type=string,                       // Required, unique
     "name": type=string,                     // Required
     "overrides": type=array of string,       // Optional
     "tags": type=array of strings,           // Optional

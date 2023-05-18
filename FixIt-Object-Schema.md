@@ -36,13 +36,13 @@ Within a DevSkim rule, optional `fix_its` define logic for converting vulnerable
 
 ## Definitions
 
-### name
+### name (Required)
 
-The human understandable identifier for the `fix_it`. The value describes the action the `fix_it` performs, and is displayed in the IDE lightbulb menu when a `pattern` match is found.
+A human understandable identifier for the `fix_it`. The value describes the action the `fix_it` performs, and is displayed in the IDE lightbulb menu when a `pattern` match is found.
 
 - Example: `"name" : "Replace with SHA-256"`
 
-### type 
+### type (Optional)
 
 The type of replacement performed, and by extension, what form the `replacement` value (see below) should take.
 
@@ -50,9 +50,9 @@ Accepted values are `regex-replace`, which allows for a regular expression with 
 
 - Example: `"type" : "regex-replace"`
 
-### pattern 
+### pattern (Required)
 
-The `pattern` that identifies the code to be replaced with the `replacement` value (see below).  If the `fix_it` specifies a type of `regex-replace`, the pattern must be of type `regex` or `regex_word`. When using `regex-replace`, consider using capture groups to allow values from the matched code to be used in the `replacement` value. 
+A `pattern` that identifies the code to be replaced with the `replacement` value (see below).  If the `fix_it` specifies a type of `regex-replace`, the pattern must be of type `regex` or `regex_word`. When using `regex-replace`, consider using capture groups to allow values from the matched code to be used in the `replacement` value. 
 
 Example: 
 
@@ -64,14 +64,14 @@ Example:
 }
 ```
 
-### replacement 
+### replacement (Required)
 
 The text or pattern to insert when the user invokes the `fix_it`. If `type` is `regex-replace`, then the value of `replacement` can be a regex pattern that may use numeric capture group identifiers to include parts of the code matched by the pattern.
 
 - Example: `"replacement" : "htmlentities($1)"`
 
-### _comment 
+### _comment (Optional)
 
-An optional string allowing the author of a rule to leave comments or notes for future viewers of the json file. This provides a place to explain details such as complicated regex logic, since the json format does not provide native comment syntax.
+A string allowing the author of a rule to leave comments or notes for future viewers of the json file. This provides a place to explain details such as complicated regex logic, since the json format does not provide native comment syntax.
 
 - Example: `"_comment" : "objective-c specific fixits"`

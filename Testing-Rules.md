@@ -11,7 +11,3 @@ The rule format has built-in self-tests using the `must-match` and `must-not-mat
     "gets_s(string);"
 ]
 ```
-
-## Reference
-
-- [[Rule-Object-Schema]]

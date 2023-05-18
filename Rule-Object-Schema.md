@@ -1,107 +1,207 @@
-Each rules file is an array of one or more Rules object, conforming to the following Schema:
+Each rules file is an array of Rule objects, conforming to the following schema:
 
 ## Schema
 
-```
+```yaml
 {
-    "id" : type=string   
-    Required Value   
-    Unique Value  
-
-    "name": type=string  
-    Required Value   
-
-    "overrides": type=array of string  
-    Optional Value  
-
-    "tags": type=array of strings  
-    Optional value, no default value  
-
-    "applies_to": type=array of strings  
-    Optional value, no default value (default behavior is applies to everything) 
-
-    "severity": type=enum (string)  
-    Required Value  
-
-    "description": type=string  
-    Required Value  
-
-    "recommendation": type=string  
-    Required Value  
-
-    "rule_info": type=string  
-    Required Value 
-
-    "patterns": type=array of Pattern  
-    Required Value  
- 
-    "conditions": type=array of Conditions
-    Optional Value  
-
-    "fix_its": type=array of Fix_its   
-    Optional Value  
-
-    "_comment": type=string  
-    Optional Value  
+    "id" : type=string,                      // Required, unique
+    "name": type=string,                     // Required
+    "overrides": type=array of string,       // Optional
+    "tags": type=array of strings,           // Optional
+    "applies_to": type=array of strings,     // Optional
+    "severity": type=enum (string),          // Required
+    "description": type=string,              // Required
+    "recommendation": type=string,           // Required
+    "rule_info": type=string,                // Required
+    "patterns": type=array of Pattern,       // Required
+    "conditions": type=array of Conditions,  // Optional
+    "fix_its": type=array of Fix_Its,        // Optional
+    "_comment": type=string,                 // Optional
+    "must-match": type=array of strings,     // Optional
+    "must-not-match": type=array of strings  // Optional
 }
 ```
 
-## Definitions of each Key/Value Pair
+### Example
 
-### id  
-id should be in the form DS\#\#\#\#\#\#.  It should be unique per rule, and by convention the first digit should be 1 for public security rules, 2 for rules that are private to an organization security rules \(For example, if Contoso wrote a rule to find an issue specific to it's own template engine, and didn't intend to publish it for others to use\), and 3-9 reserved for future categories (Privacy? Code Style?).  
-* Example: "id":"DS168931"
+See [[Sample Rule]]
 
-### name
-Short text identifier of the rule \(e.g. "Banned C function detected \(strcpy\)"\) intended for humans.  Does NOT need to be unique per rule
-* Example:  "name" : "Do not use broken/weak cryptographic hash algorithms"
+## Definitions
 
-### overrides
-Optionally, an array of ids (see above) this rule overrides. If both this rule, and one or more of the ids in overrides fires on the same code, only this rule should be shown. This is most often used when there is a generic catch all rule as well as a language specific rule. For example, there is a rule that flags the string MD5 in any file. There is also a rule to flag MD5CryptoServiceProvider specifically in .net code.  Both rules will match the same code in .net, and are the same issue.  The second rule therefore overrides the first so that they aren't both shown. 
-* Example: "overrides": [ "DS197800" ]
+### id (Required)
 
-### tags
-Array of strings representing the "sort" of rule this corresponds to, roughly analogous to CWE  heirarchy. e.g.  "API.DangerousAPI.BannedFunction". Can be empty. The tags are documented in [[tags]] section.
-* Example : "tags": [ "Cryptography.HashAlgorithm.BrokenOrWeak" ]
+The unique identifier for the rule, in the form DS\#\#\#\#\#\#. It must be unique among all rules. 
 
-### applies_to
-Array of strings dictating what languages/files a rule should be run on.  If absent, a rule runs on every file.  When specifying a particular file, i.e. project.json, the rule will only run on that specific file, not on all JSON files. The list of values for various languages are documented in [[applies_to]] section. 
-* Example: "applies_to": [ "objective-c" ]
+By convention the first digit should be:
 
-### severity
-**accepted values**: critical, important, moderate, best-practice, manual-review  
+- 1 for public security rules
+- 2 for private security rules specific to an organization \(for example, if Contoso wrote a rule to find an issue specific to its own template engine, and didn't intend to publish it for others to use\)
+- 3-9 reserved for future categories
 
+- Public rule example: `"id": "DS168932"` 
+- Private rule example: `"id": "DS200001"`
 
-Describes how severe the finding is, roughly using MSRC severity ratings found at: https://technet.microsoft.com/en-us/security/gg309177.aspx 
+### name (Required)
 
+A brief human-understandable text identifier of the rule. Does not need to be unique among rules.
 
-best-practice and manual-review rules do not fire by default, but must be enabled with a user setting.  best-practice rules are low severity or good security hygiene findings that it is recommended people do, but won't necessarily introduce vulnerabilities if they don't.  manual-review rules are situations that, if accurate, are very severe, but the accuracy cannot be determined by DevSkim, so DevSkim points the issues out to a human reviewer for a more in depth look
-* Example: "severity" : "critical"
+- Example: `"name": "Do not use broken/weak cryptographic hash algorithms"`
 
-### description
-Couple sentences/Paragraph describing the problem to help the dev understand the issue.  Should be just a summary, the longer details should go in the external guidance (pointed to in rule_info) 
-* Example: "description" : "strncpy is dangerous, as if the source contains 'n' or more characters, it will not null terminate the destination."
+### overrides (Optional)
 
-### recommendation
-Couple sentences/Paragraph how to fix the issue.  If multiple fixits are present (I.e. more than one) should provide context for why a dev might choose one fixit over another
-* Example: "recommendation" : "Use SHA-256 or SHA-512 instead. SHA-512 is stronger, but is more CPU intensive and generates larger output"
+An array of rule ids this rule overrides. If this rule and any of the ids defined within its overrides fires on the same code, only this rule will be shown. This is most often used where there is a generic catch all rule as well as a language specific rule. 
 
-### rule_info
-The string name of a markdown file containing more info about the rule, e.g. DS101155.md. This has changed from the preview version schema, which was the full URL to the markdown file on github. Instead of providing the full URL, the base URL (e.g https://github.com/Microsoft/DevSkim/blob/master/guidance/ ) should be a setting that the user can control.  This will allow an organization to clone and customize the guidance, and point devskim at their own URL instead of always pointing to the general guidance on github.  Rules do not need unique rule_info. For example, there may be separate rules to flag MD5 usage in various programming languages, but all pointing to the same rule info file to describe why MD5 is bad and what to replace it with.
-* Example: "rule_info" : "DS197800.md"
+For example, there is a default rule that flags the string `MD5` in any file. There is also a separate rule to flag `MD5CryptoServiceProvider` specifically in C# files. Both rules will match the same code in C#, and target the same issue. However, the second rule is written to override the first so that only one is shown.
 
-### patterns
-Array of one or more Patterns \([[Pattern Object Schema]]\). If *any* of the patterns in the array find a match then one of two things happens.  If a conditions array (see below) is provided, that is then processed for further logic to determine a rule match.  If it is not provided, the rule matches
-* Example: "patterns" : [ { "pattern" : "CC_(MD2|MD4|MD5|SHA1)","type" : "regex","scope" : "code"}]
+- Example: `"overrides": [ "DS197800" ]`
 
-### conditions
-Optional Array of one or more Conditions \([[Condition Object Schema]]\) used to further analyze the code after a pattern matches, for additional details that would signify a finding. If present conditions are invoked AFTER a pattern matches code, and while with a pattern (above) a hit from any item in the array constitutes a finding, ALL conditions in the array (if present) must match to signify a finding  (patterns[above] is OR, conditions is AND).  
-* Example: "conditions" : [{"pattern" :  {"pattern": "xmlns","type": "regex", "scopes": ["code"], "_comment": ""}, "negate_finding": true,"_comment": ""  } ]
+### tags (Optional)
 
-### fix_its
-Optional Array of one or more Fixits \([[FixIt Object Schema]]\). Defines "click to apply" fixes that convert dangerous patterns into safe ones.  Multiple fixes can be defined and the dev will be presented with a list of which one they wish to apply.  if fix_its are defined, the patterns array (see above) MUST only contain a single pattern.
-* Example: "fix_its": [{ "name": "Change to HTTPS ", "type": "regex-replace", "_comment": "", "replacement": "https:", "pattern": { "pattern": "http:", "type": "regex", "scopes": [ "code" ], "modifiers": ["i"], "_comment": "" } } ]
+An array of strings defining the "categories" this rule corresponds to, roughly analogous to the [CWE heirarchy](https://cwe.mitre.org/data/definitions/699.html).
 
-### _comment
-Optional string to allow the author of a rule to leave comments or notes to others reading the json file, providing a place to explain things like complicated regex logic, since the json format doesn't provide native comment syntax
-* Example: "_comment" : "overriding default MD5 rule to provide objective-c specific fixits"
+- Example : `"tags": [ "Cryptography.HashAlgorithm.BrokenOrWeak" ]`
+
+### applies_to (Optional)
+
+An array of strings defining which languages or files a rule applies to (and runs against). If absent, the rule applies to every file.  When specifying a single file, e.g. project.json, the rule will only apply to that specific file.
+
+See [[applies_to]] for more information.
+
+- Example: `"applies_to": [ "objective-c" ]`
+
+### severity (Required)
+
+Describes the severity of the finding, roughly using [MSRC Severity Ratings](https://www.microsoft.com/en-us/msrc/security-update-severity-rating-system).
+
+**Accepted Values**: `[critical, important, moderate, best-practice, manual-review]`
+
+Rules with a severity of `best-practice` or `manual-review` do not fire by default, and must be enabled via DevSkim settings.  
+
+Best-practice rules are defined as low severity, good security hygiene actions that are recommended, but will not introduce vulnerabilities in their absence.
+
+Manual-review rules are defined as rules with accuracy that cannot be determined by DevSkim. DevSkim points these issues out for a human reviewer to manually analyze in depth.
+
+- Example: `"severity" : "critical"`
+
+### description (Required)
+
+A short description to help the developer understand the issue.  Longer details should be provided via external guidance, linked within `rule_info`.
+
+- Example: `"description" : "strncpy is dangerous, it will not null terminate the destination."`
+
+### recommendation (Required)
+
+A short description of how to fix the issue. If multiple FixIts are defined, they should provide context for why a developer might choose one FixIt over another.
+
+- Example: `"recommendation" : "Use SHA-256 or SHA-512 instead. SHA-512 is more secure, but also more CPU intensive and generates a larger output"`
+
+### rule_info (Required)
+
+The name of a markdown file used to build a URL that leads to more information about the rule. Does not need to be unique, which allows for generic guidance files. 
+
+The base URL for this file (e.g https://github.com/Microsoft/DevSkim/blob/main/guidance/) can be set by the user. This allows an organization to clone and customize guidance by pointing DevSkim to their own URL. 
+
+- Example: `"rule_info" : "DS197800.md"`
+
+### patterns (Required)
+
+An array of `patterns` which a rule uses to identify code matches. 
+
+If a match is found and a conditions array (see below) is provided, then further processing is performed to determine a match.
+
+If a match is found and a conditions array is not provided, then the match is immediately considered valid.
+
+If any `fix_its` (see below) are defined, then the `patterns` array must only contain a single pattern.
+
+See [[Pattern Object Schema]] for more information.
+
+- Example: 
+```json
+"patterns": [
+    { 
+        "pattern" : "CC_(MD2|MD4|MD5|SHA1)",
+        "type" : "regex",
+        "scope" : "code"
+    }
+]
+```
+
+### conditions (Optional)
+
+An array of `conditions` used to further analyze the code after a pattern is matched. 
+
+Conditions are invoked *after* a pattern match. All conditions in the array must be satisfied to determine that a finding is valid.
+
+See [[Condition Object Schema]] for more information.
+
+- Example: 
+```json
+"conditions": [
+    {
+        "pattern" :  
+        {
+            "pattern": "xmlns",
+            "type": "regex",
+            "scopes": ["code"],
+            "_comment": ""
+        }, 
+        "negate_finding": true,
+        "_comment": ""  
+    } 
+]
+```
+
+### fix_its (Optional)
+
+An array of `fix_its` that define "click to apply" fixes which convert dangerous patterns into safe patterns. Multiple fixes may be defined. The developer will be presented with a list of all options. If any `fix_its` are defined, then the `patterns` array must only contain a single pattern.
+
+See [[FixIt Object Schema]] for more information.
+
+- Example: 
+```json
+"fix_its": [
+    {
+        "name": "Change to HTTPS", 
+        "type": "regex-replace", 
+        "_comment": "", 
+        "replacement": "https:", 
+        "pattern": 
+        { 
+            "pattern": "http:", 
+            "type": "regex", 
+            "scopes": [ "code" ], 
+            "modifiers": ["i"], 
+            "_comment": "" 
+        } 
+    } 
+]
+```
+
+### _comment (Optional)
+
+A string allowing the author of a rule to leave comments or notes for future viewers of the json file. This provides a place to explain details such as complicated regex logic, since the json format does not provide native comment syntax.
+
+- Example: `"_comment" : "overriding default MD5 rule to provide objective-c specific fixits"`
+
+### must-match (Optional)
+
+An array of strings that the rule is expected to match. This is used for rule self-tests, which are executed when rules are verified using the [[Verify Command]].
+
+- Example:
+```json
+"must-match": [
+    "gets(string);"
+]
+```
+
+### must-not-match (Optional)
+
+An array of strings that the rule is expected to not match. This is used for rule self-tests, which are executed when rules are verified using the [[Verify Command]].
+
+- Example:
+```json
+"must-not-match": [
+    "fgets(string);",
+    "gets_s(string);"
+]
+```

@@ -44,7 +44,7 @@ A human understandable identifier for the `fix_it`. The value describes the acti
 
 ### type (Optional)
 
-The type of replacement performed, and by extension, what form the `replacement` value (see below) should take.
+The type of replacement performed, and by extension, what form the `replacement` value (see below) must take.
 
 Accepted values are `regex-replace`, which allows for a regular expression with numbered capture group values, and `string-replace`, which does a straight swap of the matched code with the `replacement` value. 
 

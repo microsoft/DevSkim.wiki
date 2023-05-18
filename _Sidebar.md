@@ -16,7 +16,6 @@
    - [[Sample Rule]]
    - [[Rule Object Schema]]
    - [[applies_to]]
-   - [[tags]]
    - [[Pattern Object Schema]]
    - [[Condition Object Schema]]
    - [[FixIt Object Schema]]

@@ -52,7 +52,7 @@ Accepted values are `regex-replace`, which allows for a regular expression with 
 
 ### pattern 
 
-The `pattern` that identifies the code to be replaced with the `replacement` value (see below).  If the `fix_it` specifies a type of `regex-replace`, the pattern must be of type `regex` or `regex_word`, and should consider using capture groups to allow values from the matched code to be used in the `replacement` value. 
+The `pattern` that identifies the code to be replaced with the `replacement` value (see below).  If the `fix_it` specifies a type of `regex-replace`, the pattern must be of type `regex` or `regex_word`. When using `regex-replace`,consider using capture groups to allow values from the matched code to be used in the `replacement` value. 
 
 Example: 
 

@@ -10,7 +10,3 @@ Once installed, you can use the Options panel in Visual Studio to modify DevSkim
 
 See [[Build from Source]]
 
-### Reference
-
-* [[Language Client]]
-* [[Language Server]]

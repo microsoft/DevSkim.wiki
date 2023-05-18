@@ -1,4 +1,4 @@
-Within a DevSkim rule, optional `Fix_It`s define logic for converting vulnerable code into safe code using patterns to identify the specific code to change.
+Within a DevSkim rule, optional `fix_its` define logic for converting vulnerable code into safe code using patterns to identify the specific code to change.
 
 ## Schema
 
@@ -38,7 +38,7 @@ Within a DevSkim rule, optional `Fix_It`s define logic for converting vulnerable
 
 ### name
 
-The human understandable identifier for the `Fix_It`. The value describes the action the `Fix_It` performs, and is displayed in the IDE lightbulb menu when a `pattern` match is found.
+The human understandable identifier for the `fix_it`. The value describes the action the `fix_it` performs, and is displayed in the IDE lightbulb menu when a `pattern` match is found.
 
 - Example: `"name" : "Replace with SHA-256"`
 
@@ -48,11 +48,11 @@ The type of replacement performed, and by extension, what form the `replacement`
 
 Accepted values are `regex-replace`, which allows for a regular expression with numbered capture group values, and `string-replace`, which does a straight swap of the matched code with the `replacement` value. 
 
-* Example: `"type" : "regex-replace"`
+- Example: `"type" : "regex-replace"`
 
 ### pattern 
 
-The `Pattern` that identifies the code to be replaced with the `replacement` value (see below).  If the `Fix_It` specifies a type of `regex-replace`, the pattern must be of type `regex` or `regex_word`, and should consider using capture groups to allow values from the matched code to be used in the `replacement` value. 
+The `pattern` that identifies the code to be replaced with the `replacement` value (see below).  If the `fix_it` specifies a type of `regex-replace`, the pattern must be of type `regex` or `regex_word`, and should consider using capture groups to allow values from the matched code to be used in the `replacement` value. 
 
 Example: 
 
@@ -66,12 +66,12 @@ Example:
 
 ### replacement 
 
-The text or pattern to insert when the user invokes the `Fix_It`. If `type` is `regex-replace`, then `replacement` can be a regex pattern that may use numeric capture group identifiers to include parts of the code matched by the pattern.
+The text or pattern to insert when the user invokes the `fix_it`. If `type` is `regex-replace`, then the value of `replacement` can be a regex pattern that may use numeric capture group identifiers to include parts of the code matched by the pattern.
 
-* Example: `"replacement" : "htmlentities($1)"`
+- Example: `"replacement" : "htmlentities($1)"`
 
 ### _comment 
 
 An optional string allowing the author of a rule to leave comments or notes for future viewers of the json file. This provides a place to explain details such as complicated regex logic, since the json format does not provide native comment syntax.
 
-* Example: `"_comment" : "objective-c specific fixits"`
+- Example: `"_comment" : "objective-c specific fixits"`

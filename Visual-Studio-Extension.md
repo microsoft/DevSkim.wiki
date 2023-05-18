@@ -6,7 +6,7 @@ The DevSkim Visual Studio extension can be downloaded from the [Visual Studio Ex
 
 Once installed, you can use the Options panel in Visual Studio to modify DevSkim settings.
 
-## Contributing: Getting Started with VS Extension Development
+## Getting Started with Development
 
 See [[Build from Source]]
 

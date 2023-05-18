@@ -18,8 +18,3 @@ Once installed, you can use the Options panel in VS Code to modify DevSkim setti
 ## Getting Started with Development
 
 See [[Build from Source]]
-
-### Reference
-
-* [[Language Client]]
-* [[Language Server]]

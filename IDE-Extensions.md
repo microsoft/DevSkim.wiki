@@ -2,7 +2,7 @@ As a developer, you may unknowingly introduce security issues while coding. DevS
 
 ## Fix Its
 
-For some issues, one or more safe alternatives are available in the lightbulb menu, allowing you to fix the issue with just a few mouse clicks. For issues where the alternative has different parameters than the unsafe API that is called out, DevSkim provides additional guidance. For example, when DevSkim replaces `gets()` with `fgets()`, it cues that you need to provide the size of the buffer.
+For some issues, one or more safe alternatives are available in the Quick Fix menu, allowing you to fix the issue with just a few mouse clicks. For issues where the alternative has different parameters than the unsafe API that is called out, DevSkim provides additional guidance. For example, when DevSkim replaces `gets()` with `fgets()`, it cues that you need to provide the size of the buffer.
 
 ## Suppressions
 
@@ -10,7 +10,7 @@ DevSkim has built-in functionality to suppress any of its warnings, either perma
 
 In both cases, DevSkim will insert a comment after the code to notify the developer (and anyone reviewing the code) that the usage should be ignored. For timed suppressions, DevSkim will also indicate when it should next alert the developer of the issue. Users can add additional comments after the suppression to describe why the issue is being suppressed.
 
-To suppress a warning, simply click on the lightbulb icon next to the warning, or right click the warning in the Problems window, and select `Suppress <Rule ID>`. You can choose to suppress the warning permanently or for a specified period of time. Alternatively, you can add a suppression comment manually by following the format: 
+To suppress a warning, simply click on the Quick Fix menu when hovering over the warning, or right click the warning in the Problems window, and select `Suppress <Rule ID>`. You can choose to suppress the warning permanently or for a specified period of time. Alternatively, you can add a suppression comment manually by following the format: 
 `// DevSkim: ignore <Rule ID> for <duration> because <reason>`.
 
 ## Supported IDEs

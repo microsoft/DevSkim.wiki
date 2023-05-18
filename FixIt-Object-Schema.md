@@ -1,4 +1,4 @@
-Within a DevSkim rule, the `Fix_It` defines logic for converting vulnerable code into safe code using a pattern that identifies the specific code to change.
+Within a DevSkim rule, optional `Fix_It`s define logic for converting vulnerable code into safe code using patterns to identify the specific code to change.
 
 ## Schema
 

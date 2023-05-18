@@ -8,16 +8,7 @@ Once installed, you can use the Options panel in Visual Studio to modify DevSkim
 
 ## Contributing: Getting Started with VS Extension Development
 
-### Setup
-
-1. Clone the DevSkim repository and ideally open in Visual Studio
-2. VS extension code can be found in the `DevSkim-DotNet\Microsoft.DevSkim.VisualStudio` folder
-3. Build `Microsoft.DevSkim.VisualStudio` to produce a VSIX package
-
-### Debug
-
-1. Build and debug `Microsoft.DevSkim.VisualStudio` to produce a VSIX package
-2. Debugging the project will launch the extension in a separate instance of Visual Studio
+See [[Build from Source]]
 
 ### Reference
 

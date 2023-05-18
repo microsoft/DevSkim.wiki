@@ -15,6 +15,10 @@ This will install the DevSkim plugin in:
 
 Once installed, you can use the Options panel in VS Code to modify DevSkim settings.
 
+## Virtual Workspaces
+
+DevSkim is functional but not fully tested in virtual workspaces.
+
 ## Getting Started with Development
 
 See [[Build from Source]]

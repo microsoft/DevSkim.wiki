@@ -153,7 +153,7 @@ See [[Condition Object Schema]] for more information.
 
 ### fix_its (Optional)
 
-An array of `fix_its` that define "click to apply" fixes which convert dangerous patterns into safe patterns. Multiple fixes may be defined. The developer will be presented with a list of all options. If any `fix_its` are defined, then the `patterns` array must only contain a single pattern.
+An array of `fix_its` that define "click to apply" fixes which convert vulnerable code into safe code. Multiple fixes may be defined. The developer will be presented with a list of all options. If any `fix_its` are defined, then the `patterns` array must only contain a single pattern.
 
 See [[FixIt Object Schema]] for more information.
 

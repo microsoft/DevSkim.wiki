@@ -1,6 +1,6 @@
-## Schema
-
 `applies_to` is an array of strings defining the languages or files a DevSkim rule will be applied to. If `applies_to` is not defined, the rule applies to all languages and files by default. 
+
+## Schema
 
 ```json
 "applies_to": [

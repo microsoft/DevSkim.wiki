@@ -17,8 +17,4 @@ The built in rules that are published with DevSkim can be found  [in the DevSkim
 See [[Sample Rule]] for a detailed explanation of one of DevSkim's default rules.
 
 ### Reference:
-- [[Rule Object Schema]]
-- [[applies_to]]
-- [[Pattern Object Schema]]
-- [[Condition Object Schema]]
-- [[FixIt Object Schema]]
+- [[API]]

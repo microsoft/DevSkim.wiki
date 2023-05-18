@@ -5,19 +5,17 @@ The CLI can be downloaded from the [Releases page](https://github.com/microsoft/
 
 
 ```console
-Usage: devskim [options] [command]
-
-Options:
-  --help     Show help information
-  --version  Show version information
+Usage: devskim [command] [options]
 
 Commands:
   analyze    Analyze source code using DevSkim
   fix        Apply fixes from a Sarif
   verify     Verify rule validity
   suppress   Suppress issues identified in a DevSkim Sarif
-  help       Display more information on a specific command.
-  version    Display version information.
+
+Options:
+  --help     Show help information
+  --version  Show version information
 
 Use "devskim [command] --help" for more information about a command.
 ```

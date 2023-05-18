@@ -1,4 +1,4 @@
-The DevSkim VS Code plugin is a Language Server Protocol client that communicates with the DevSkim Language Server. The language server uses the standard C# DevSkim engine for scanning.
+The DevSkim Visual Studio Code extension is a Language Server Protocol client that communicates with the DevSkim Language Server. The language server uses the standard C# DevSkim engine for scanning.
 
 ## Running DevSkim in VS Code
 
@@ -17,17 +17,7 @@ Once installed, you can use the Options panel in VS Code to modify DevSkim setti
 
 ## Getting Started with Development
 
-### Setup
-1. Install Node.js
-2. Clone the DevSkim repository
-3. Navigate to the DevSkim-VSCode-Plugin folder from a command line, and install dependencies: `npm install`
-
-### Create VSIX Package
-1. From the DevSkim-VSCode-Plugin folder run: `npm run pack-ext`
-
-### Debug
-1. Open the DevSkim-VSCode-Plugin folder in VS Code
-2. Use the Debug menu in VS code and select `"Clean + Launch VSC Client"
+See [[Build from Source]]
 
 ### Reference
 

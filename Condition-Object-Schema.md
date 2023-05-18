@@ -29,13 +29,13 @@ A conditional pattern to run after the base rule pattern finds a match.
 
 ### search_in (Optional)
 
-A string defining where the conditional pattern should be run. 
+A string defining where the conditional pattern will be run. 
 
 Two formats are accepted:
 
 #### `finding-only`
 
-The conditional pattern should only be applied to the initial matched text from the base rule pattern.
+The conditional pattern will only be applied to the initial matched text from the base rule pattern.
 
 #### `finding-region(<integer>,<integer>)`
 
@@ -45,7 +45,7 @@ The \<integer\> values represent line number boundaries to be searched (inclusiv
 - 0 searches the same line as the initial match. 
 - Positive values search lines after the initial match.
 
-For example, `finding-region(-5,0)` designates that the pattern should apply to all code in the five lines prior to the iniital match, up to and including the line the initial match is on.
+For example, `finding-region(-5,0)` designates that the pattern will apply to all code in the five lines prior to the iniital match, up to and including the line the initial match is on.
 
 To exclude the line the finding is on, `finding-region(-5,-1)` would be used instead.  
 
@@ -57,7 +57,7 @@ To apply the pattern to all code five lines prior to the initial match, plus the
 
 If absent, the default value is `false`, which specifies that if the conditional `pattern` produces a match, the finding will be considered valid.
 
-If set to `true`, this specifies that if the conditional `pattern` produces a match, the finding should be invalidated (i.e. the condition is actually `!pattern`). 
+If set to `true`, this specifies that if the conditional `pattern` produces a match, the finding will be invalidated (i.e. the condition is actually `!pattern`). 
 
 - Example: `"negate_finding" : true`
 

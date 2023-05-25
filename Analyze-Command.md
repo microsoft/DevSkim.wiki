@@ -10,33 +10,35 @@ Arguments:
   -O, --output-file             Optional. Filename for result file, uses stdout if not set.
 
 Options:
-  -r                            Comma separated list of paths to rules files to use.
-  --rule-ids                    Comma separated list of rule IDs to limit analysis to.
-  --ignore-rule-ids             Comma separated list of rule IDs to ignore.
-  --languages                   Path to custom json formatted Language file to specify languages. 
-                                When specified, --comments must also be specified.
-  --comments                    Path to custom json formatted Comments file to specify comments. 
-                                When specified, --languages must also be specified.
-  -o, --output-format           Format for output text. (Default: %F:%L:%C:%l:%c [%S] %R %N) 
-  -f, --file-format             Format type for output. [text|sarif] (Default: sarif) 
-  -s, --severity                Comma-separated Severities to match. 
-                                (Default: Critical, Important, Moderate, BestPractice, ManualReview) 
-  --confidence                  Comma-separated Severities to match. (Default: High, Medium) 
-  -g, --ignore-globs            Comma-separated Globs for files to skip analyzing. (Default: **/.git/**, **/bin/**) 
-  -d, --disable-supression      Disable comment suppressions.
-  --disable-parallel            Disable parallel processing.
-  -i, --ignore-default-rules    Ignore default rules.
-  --suppress-standard-error     Suppress output to stderr.
-  -c, --crawl-archives          Analyze files contained inside of archives.
-  -E                            Use exit code for number of issues. Negative on error.
-  --base-path                   Specify what path to root result URIs in Sarif results with. When not set, 
-                                will generate paths relative to the source directory (or directory containing
-                                the source file specified).
-  --absolute-path               Output absolute paths (overrides --base-path).
-  --suppress-error              Don't output to stderr.
-  --skip-git-ignored-files      Set to skip files which are ignored by .gitignore. Requires git to be installed.
-  --skip-excerpts               Set to skip gathering excerpts and samples to include in the report.
-  --help                        Display help information.
+  --options-json                (Default: ) The path to a .json file that contains a serialized SerializedAnalyzeCommandOptions object which can
+                                specify both Analyze options and extra options. Options specified explicitly override options from this argument.
+  -r                            (Default: ) Comma separated list of paths to rules files to use
+  --rule-ids                    (Default: ) Comma separated list of rule IDs to limit analysis to
+  --ignore-rule-ids             (Default: ) Comma separated list of rule IDs to ignore
+  --languages                   (Default: ) Path to custom json formatted Language file to specify languages, when specified comments must also
+                                be specified
+  --comments                    (Default: ) Path to custom json formatted Comments file to specify languages, when specified languages must also
+                                be specified
+  -o, --output-format           (Default: %F:%L:%C:%l:%c [%S] %R %N) Format for output text.
+  -f, --file-format             (Default: sarif) Format type for output. [text|sarif]
+  -s, --severity                (Default: Critical Important Moderate BestPractice ManualReview) Comma-separated Severities to match
+  --confidence                  (Default: High Medium) Comma-separated Severities to match
+  -g, --ignore-globs            (Default: **/.git/** **/bin/**) Comma-separated Globs for files to skip analyzing
+  -d, --disable-supression      (Default: false) Disable comment suppressions
+  --disable-parallel            (Default: false) Disable parallel processing
+  -i, --ignore-default-rules    (Default: false) Ignore default rules
+  -c, --crawl-archives          (Default: false) Analyze files contained inside of archives
+  -E                            (Default: false) Use exit code for number of issues. Negative on error.
+  --base-path                   (Default: ) Specify what path to root result URIs in Sarif results with. When not set will generate paths
+                                relative to the source directory (or directory containing the source file specified)
+  --absolute-path               (Default: false) Output absolute paths (overrides --base-path).
+  --skip-git-ignored-files      (Default: false) Set to skip files which are ignored by .gitignore. Requires git to be installed.
+  --skip-excerpts               (Default: false) Set to skip gathering excerpts and samples to include in the report.
+  -x, --console-verbosity       (Default: Information) Console verbosity [Verbose|Debug|Information|Warning|Error|Fatal]
+  --disable-console             (Default: false) Disable console output of logging messages.
+  -v, --log-file-level          (Default: Error) Log file level [Verbose|Debug|Information|Warning|Error|Fatal]
+  -l, --log-file-path           Log file path. If not set, will not log to file.
+  --help                        Display this help screen.
   --version                     Display version information.
 ```
 
@@ -45,6 +47,14 @@ Options:
 ```console
 devskim analyze -I /home/user/myproject/src/
 ```
+## Configure DevSkim with a json file
+DevSkim analysis can be configured with the `--options-json` option to specify a path on disc of a file to treat as a JSON representation of options to use for analysis. The `-I|--source-code` argument cannot be specified in the options json. The Options JSON is deserialized as a `SerializedAnalyzeCommandOptions` [object](https://github.com/microsoft/DevSkim/blob/bd2e0f8bd38a84b6b61729722be2c350d326c34f/DevSkim-DotNet/Microsoft.DevSkim.CLI/Options/SerializedAnalyzeCommandOptions.cs#L8), which supports a mapping to ignore specific rules based on filetype, and any option from the `BaseAnalyzeCommandOptions` [class](https://github.com/microsoft/DevSkim/blob/main/DevSkim-DotNet/Microsoft.DevSkim.CLI/Options/BaseAnalyzeCommandOptions.cs).
+
+Any option explicitly specified on the command line will override the option provided in the deserialized json, allowing the JSON to be used as a reusable `base` configuration.
+
+### Usage
+`devskim analyze -I path/to/src --options-json path/to/options.json`
+
 
 ## Custom Rules
 
@@ -78,7 +88,7 @@ devskim analyze /home/user/myproject --severity critical,important
 
 ## Output File and Format
 
-DevSkim scan results can be stored in text, json, and [sarif](https://rawgit.com/sarif-standard/sarif-spec/master/Static%20Analysis%20Results%20Interchange%20Format%20(SARIF).html) file formats. The default format is Sarif.
+DevSkim scan results can be stored in text, and [sarif](https://rawgit.com/sarif-standard/sarif-spec/master/Static%20Analysis%20Results%20Interchange%20Format%20(SARIF).html) file formats. The default format is Sarif.
 
 ```console
 # Scan and output Sarif
@@ -86,14 +96,11 @@ devskim analyze -I /home/user/myproject results.sarif
 
 # simple output to a file (text)
 devskim analyze /home/user/myproject results.txt -f text
-
-# simple output to a file (json)
-devskim analyze /home/user/myproject results.txt -f json
 ```
 
 ## Custom Output Format
 
-Text and JSON output formats can be cusotomized with the `-o|--output-format` switch.
+Text output format can be customized with the `-o|--output-format` switch.
 
 ### Text
 
@@ -107,19 +114,6 @@ devskim analyze /home/user/myproject results.txt -f text -o "%F:%L:%C - %N"
 # Output into .csv file
 devskim analyze /home/user/myproject results.csv -f text -o "%F,%L,%C,%R"
 ```
-
-### JSON
-
-When using the `json` format, the `--output-format` switch is used to specify the list of json object properties.
-
-```console
-# Output file name and issue number 
-devskim analyze /home/user/myproject results.json -f json -o %F%R
-
-# Output file name, line and column and issue name
-devskim analyze /home/user/myproject results.json -f json -o %F%L%C%N
-```
-
 ## Exclude Files
 
 Use the `-g` option to specify Glob patterns for identifying files to skip.

@@ -121,3 +121,10 @@ Use the `-g` option to specify Glob patterns for identifying files to skip.
 ```console
 devskim analyze /home/user/myproject results.sarif -f sarif -g **/bin/**,**/obj/**,**/.git/**
 ```
+
+## Ignore Rules by ID
+
+Use the `--ignore-rule-ids` option to specify exact IDs of DevSkim rules to ignore. 
+
+```console
+devskim analyze /home/user/myproject results.sarif -f sarif --ignore-rule-ids DS1234,DS5678```

@@ -127,4 +127,5 @@ devskim analyze /home/user/myproject results.sarif -f sarif -g **/bin/**,**/obj/
 Use the `--ignore-rule-ids` option to specify exact IDs of DevSkim rules to ignore. 
 
 ```console
-devskim analyze /home/user/myproject results.sarif -f sarif --ignore-rule-ids DS1234,DS5678```
+devskim analyze /home/user/myproject results.sarif -f sarif --ignore-rule-ids DS1234,DS5678]
+```

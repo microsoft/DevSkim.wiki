@@ -50,6 +50,21 @@ devskim analyze -I /home/user/myproject/src/
 ## Configure DevSkim with a json file
 DevSkim analysis can be configured with the `--options-json` option to specify a path on disc of a file to treat as a JSON representation of options to use for analysis. The `-I|--source-code` argument cannot be specified in the options json. The Options JSON is deserialized as a `SerializedAnalyzeCommandOptions` [object](https://github.com/microsoft/DevSkim/blob/bd2e0f8bd38a84b6b61729722be2c350d326c34f/DevSkim-DotNet/Microsoft.DevSkim.CLI/Options/SerializedAnalyzeCommandOptions.cs#L8), which supports a mapping to ignore specific rules based on filetype, and any option from the `BaseAnalyzeCommandOptions` [class](https://github.com/microsoft/DevSkim/blob/main/DevSkim-DotNet/Microsoft.DevSkim.CLI/Options/BaseAnalyzeCommandOptions.cs).
 
+For example, if you wanted to configure the `ignore-globs` argument via JSON to ignore all `.contoso` files, and the rule `DS123456789` for `CSharp` you could use this json file
+
+```json
+{
+  "Globs": [
+    "*.contoso"
+  ],
+  "LanguageRuleIgnoreMap": {
+     "csharp" : [ "DS123456789"]
+  }
+}
+```
+
+And run `devskim analyze -I path/to/src/ --options-json path/to/options.json
+
 Any option explicitly specified on the command line will override the option provided in the deserialized json, allowing the JSON to be used as a reusable `base` configuration.
 
 ### Usage

@@ -67,6 +67,49 @@ And run `devskim analyze -I path/to/src/ --options-json path/to/options.json
 
 Any option explicitly specified on the command line will override the option provided in the deserialized json, allowing the JSON to be used as a reusable `base` configuration.
 
+The following is the full set of configurable options with their default values
+```json
+{
+    "LanguageRuleIgnoreMap": {},
+    "OutputFile": "",
+    "Rules": [],
+    "RuleIds": [],
+    "IgnoreRuleIds": [],
+    "LanguagesPath": "",
+    "CommentsPath": "",
+    "OutputTextFormat": "",
+    "OutputFileFormat": "",
+    "Severities": [
+        "Critical",
+        "Important",
+        "Moderate",
+        "BestPractice",
+        "ManualReview"
+    ],
+    "Confidences": [
+        "High",
+        "Medium"
+    ],
+    "Globs": [
+        "**/.git/**",
+        "**/bin/**"
+    ],
+    "DisableSuppression": false,
+    "DisableParallel": false,
+    "IgnoreDefaultRules": false,
+    "CrawlArchives": false,
+    "ExitCodeIsNumIssues": false,
+    "BasePath": "",
+    "AbsolutePaths": false,
+    "RespectGitIgnore": false,
+    "SkipExcerpts": false,
+    "ConsoleVerbosityLevel": "Information",
+    "DisableConsoleOutput": false,
+    "LogFileLevel": "Error",
+    "LogFilePath": null
+}
+```
+
 ### Usage
 `devskim analyze -I path/to/src --options-json path/to/options.json`
 

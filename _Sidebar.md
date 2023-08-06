@@ -14,3 +14,4 @@
 - [[Testing Rules]]
 - [[Build from Source]]
 - [[How to Contribute]]
+- [[Suppressions]]

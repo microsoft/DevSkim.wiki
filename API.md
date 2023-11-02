@@ -32,7 +32,7 @@ The `DevSkimRuleset` can be created from a directory, file or free form text or 
 ```csharp
 // verbose way
 DevSkimRuleset rules = new DevSkimRuleset();
-rules.AddDirectory("/home/user/rules);
+rules.AddDirectory("/home/user/rules");
 ```
 
 ### Applying Ruleset

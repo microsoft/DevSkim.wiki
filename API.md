@@ -6,69 +6,47 @@ DevSkim library is available on NuGet [Microsoft.DevSkim](https://www.nuget.org/
 
 ### Visual Studio Package Manager
 ```console
-PM> Install-Package Microsoft.DevSkim
+PM> Install-Package Microsoft.CST.DevSkim
 ```
 
 ### Dotnet CLI
 ```console
-dotnet add package Microsoft.DevSkim 
+dotnet add package Microsoft.CST.DevSkim 
 ```
 
 ### Add to .csproj file
 ```xml
 <ItemGroup>
-   <PackageReference Include="Microsoft.DevSkim" Version="0.3.6" />
+   <PackageReference Include="Microsoft.DevSkim" Version="1.0.23" />
 </ItemGroup>
 ```
 
 ## Usage Workflow
 
-**DevSkim** library consists of two main classes, `Ruleset` collection which loads and contains rules and `RuleProcessor` which applies given rule set to a text content and returns results.
+**DevSkim** library consists of two main classes, `DevSkimRuleset` collection which loads and contains rules and `DevSkimRuleProcessor` which applies given rule set to a text content and returns results.
 
-### Preparing Ruleset
+### Preparing DevSkimRuleset
 
-The `Ruleset` can be created from a directory, file or free form text.
+The `DevSkimRuleset` can be created from a directory, file or free form text or from the default embedded rules.
 
 ```csharp
 // verbose way
-RuleSet rules = new RuleSet();
+DevSkimRuleset rules = new DevSkimRuleset();
 rules.AddDirectory("/home/user/rules);
-
-// faster way
-RuleSet fastRules = RuleSet.FromDirectory("/home/other/rules);
 ```
 
 ### Applying Ruleset
 
 ```csharp
 // Load the rules
-RuleSet rules = RuleSet.FromDirectory("/home/user/rules);
+DevSkimRuleset rules = DevSkimRuleset.LoadDefaultRules()
 
-// Create RuleProcessor and pass the ruleset
-RuleProcessor processor = new RuleProcessor(rules);
+// Create DevSkimRuleProcessor and pass the ruleset
+DevSkimRuleProcessor processor = new DevSkimRuleProcessor(rules);
 
 // Get content for analysis
 string content = File.ReadAllText("main.cpp");
 
 // Analyze content, using rules for C++
-Issue[] issues = processor.Analyze(content, "cpp"); 
-
-// Analyze content, using rules for C and C++
-issues = processor.Analyze(content, new string[] { "c", "cpp"}); 
-```
-
-### Auto detecting the language
-
-The programing language of a content file can be auto detected from filename using the `Language` class.
-
-```csharp
-string fileName = "main.cpp";
-
-// Detect language
-string language = Language.FromFileName(fileName);
-
-string content = File.ReadAllText("main.cpp");
-
-// Analyze content, using detected language
-Issue[] issues = processor.Analyze(content, language); 
+IEnumerable<Issue> issues = processor.Analyze(content, "main.cpp"); 
 ```

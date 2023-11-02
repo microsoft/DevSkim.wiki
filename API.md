@@ -41,8 +41,11 @@ rules.AddDirectory("/home/user/rules");
 // Load the rules
 DevSkimRuleset rules = DevSkimRuleset.LoadDefaultRules()
 
+// Create options
+DevSkimRuleProcessorOptions opts = new DevSkimRuleProcessorOptions();
+
 // Create DevSkimRuleProcessor and pass the ruleset
-DevSkimRuleProcessor processor = new DevSkimRuleProcessor(rules);
+DevSkimRuleProcessor processor = new DevSkimRuleProcessor(rules, opts);
 
 // Get content for analysis
 string content = File.ReadAllText("main.cpp");

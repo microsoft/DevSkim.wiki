@@ -2,7 +2,7 @@
 
 ## NuGet Package
 
-DevSkim library is available on NuGet [Microsoft.DevSkim](https://www.nuget.org/packages/Microsoft.DevSkim/) and API documentation is automatically published on [GitHub Pages](https://microsoft.github.io/DevSkim/api/Microsoft.DevSkim.html).
+DevSkim library is available on NuGet [Microsoft.CST.DevSkim](https://www.nuget.org/packages/Microsoft.CST.DevSkim/) and API documentation is automatically published on [GitHub Pages](https://microsoft.github.io/DevSkim/api/Microsoft.DevSkim.html).
 
 ### Visual Studio Package Manager
 ```console

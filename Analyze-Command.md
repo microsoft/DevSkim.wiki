@@ -63,7 +63,7 @@ For example, if you wanted to configure the `ignore-globs` argument via JSON to 
 }
 ```
 
-And run `devskim analyze -I path/to/src/ --options-json path/to/options.json
+And run `devskim analyze -I path/to/src/ --options-json path/to/options.json`
 
 Any option explicitly specified on the command line will override the option provided in the deserialized json, allowing the JSON to be used as a reusable `base` configuration.
 

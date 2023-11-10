@@ -36,7 +36,7 @@ DevSkim supports the following severity level's in rule configuration.
 * `Unspecified` - If the severity is not specified properly on the rule object specification, findings for that rule will be reported as Unspecified. This should not be the case for any default rules that ship with DevSkim. If you encounter such a finding, please report it as a rule related bug.
 
 ### Sarif Severity Levels
-The Sarif format uses a different set of security levels. These are calculated from the DevSkim severity for an issue as follows:
+The Sarif format uses a different set of severity levels. These are calculated from the DevSkim severity for an issue as follows:
 | DevSkim Level | Sarif Level |
 | ------------- | ----------- |
 | `Critical` | `Error` |

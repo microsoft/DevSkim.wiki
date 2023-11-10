@@ -32,7 +32,7 @@ DevSkim supports the following severity level's in rule configuration.
 * `Important` - Indicates a medium risk security issue that should be prioritized
 * `Moderate` - Indicates a lower risk security issue
 * `BestPractice` - Indicates a code hygiene issue or coding practice that can be improved but is not necessarily a security issue
-* `ManualReview` - Indicates an issue that cannot be deterministically determined by regular expressions to be actionable or not. Requires the DevSkim user or an analyst reviewing the results to review if the finding applies in the particular case identified.
+* `ManualReview` - Indicates an issue that cannot be deterministically determined by DevSkim to be actionable or not. Requires the DevSkim user or an analyst reviewing the results to review if the finding applies in the particular case identified.
 * `Unspecified` - If the severity is not specified properly on the rule object specification, findings for that rule will be reported as Unspecified. This should not be the case for any default rules that ship with DevSkim. If you encounter such a finding, please report it as a rule related bug.
 
 ### Sarif Severity Levels

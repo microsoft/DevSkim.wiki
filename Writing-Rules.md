@@ -25,6 +25,29 @@ See [[Sample Rule]] for a detailed rule sample.
 
 The [[API]] page provides a complete view of the Rule structure.
 
+## Severity Levels
+
+DevSkim supports the following severity level's in rule configuration.
+* `Critical` - Indicates a high risk security issue that should be highly prioritized
+* `Important` - Indicates a medium risk security issue that should be prioritized
+* `Moderate` - Indicates a lower risk security issue
+* `BestPractice` - Indicates a coding practice that can be improved but does not rise to the level of a consistent security issue
+* `ManualReview` - Indicates an issue that cannot be deterministically determined by regular expressions in all cases. Requires the DevSkim user or an analyst reviewing the results to review if the finding applies in this case.
+* `Unspecified` - If the severity is not specified properly on the rule object specification, findings for that rule will be reported as Unspecified. This should not be the case for any default rules that ship with DevSkim. If you encounter such a finding, please report it as a rule related bug.
+
+### Sarif Severity Levels
+The Sarif format uses a different set of security levels. These are calculated from the DevSkim severity for an issue as follows:
+| DevSkim Level | Sarif Level |
+| ------------- | ----------- |
+| `Critical` | `Error` |
+| `Important` | `Error` |
+| `Moderate` | `Warning` |
+| `BestPractice` | `Note` |
+| `ManualReview` | `Note` |
+| `Unspecified` | `None` |
+
+In addition, the original DevSkim severity level is included in the `properties` object for each result in the sarif output.
+
 ## Reference
 
 - [[Testing Rules]]

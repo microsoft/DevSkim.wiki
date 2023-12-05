@@ -4,7 +4,7 @@ This page describes the build processes for DevSkim version 0.8 or later.
 
 ### Requirements
 
-- An existing installation of the [.NET 7.0 or later SDK](https://dotnet.microsoft.com/).
+- An existing installation of the [.NET 8.0 or later SDK](https://dotnet.microsoft.com/).
 
 ### How to Build
 

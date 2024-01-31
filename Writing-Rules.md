@@ -21,10 +21,6 @@ The built in rules that are published with DevSkim can be found  [in the DevSkim
 
 See [[Sample Rule]] for a detailed rule sample.
 
-## API
-
-The [[API]] page provides a complete view of the Rule structure.
-
 ## Severity Levels
 
 DevSkim supports the following severity levels in rule configuration.

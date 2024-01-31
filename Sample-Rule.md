@@ -83,3 +83,29 @@ The rule contains fix-it records, such as using the `htmlentities` function to p
   ]
 }
 ```
+## Rule Fields
+This list describes the purpose of the each of the top level fields in the sample rule above.
+### Name 
+A short string representing a name for the rule
+### ID
+A semi-unique string that serves as an identifier for the rule. Also used to tie rules with DevSkim guidance
+### Description
+A longer description of the purpose of the rule
+### Recommendation
+A user facing recommendation for actions that may help to fix issues identified by the rule
+### Applies To
+A list of language names which the rule should apply to. If empty, the rule will apply to all languages
+### Tags
+A list of tags/categories the rule falls into
+### Severity
+An enum representing the seriousness of the issue detected
+### Comment
+A field used for rule authors to add comments to the rule file
+### Rule Info
+The name of the guidance markdown file in the DevSkim repository (if any) related to the rule
+### Patterns
+A list of patterns defining when the rule should apply
+### Conditions
+A list of conditions on the patterns to restrict when the rule will apply
+### Fix Its
+A list of potential fixes that can be applied by DevSkim to fix the issue identified by the rule

@@ -13,6 +13,9 @@ Lastly, patterns may define `fix_its` which contain logic to convert vulnerable 
 - [Structured Data Queries](https://github.com/microsoft/ApplicationInspector/wiki/3.6-Structured-Data-Queries-(XPath,-JSONPath,-YamlPath))
 - [Depends On Tags](https://github.com/microsoft/ApplicationInspector/wiki/3.7-Depends-On-Tags)
 
+## Additional Authoring Documentation
+Additional rule authoring documentation is available in the [Application Inspector wiki](https://github.com/microsoft/ApplicationInspector/wiki/3.-Understanding-Rules). The format used is nearly identical other than additional DevSkim features like fixes.
+
 ## Default Rules
 
 The built in rules that are published with DevSkim can be found  [in the DevSkim repository](https://github.com/Microsoft/DevSkim/blob/main/rules/default). 

@@ -88,7 +88,7 @@ This list describes the purpose of the each of the top level fields in the sampl
 ### Name 
 A short string representing a name for the rule
 ### ID
-A semi-unique string that serves as an identifier for the rule. Also used to tie rules with DevSkim guidance files located at https://github.com/microsoft/DevSkim/tree/main/guidance
+A semi-unique string that serves as an identifier for the rule. Can be used to search the default ruleset to identify the definition of a rule: https://github.com/microsoft/DevSkim/tree/main/rules/default. Also used to tie rules with DevSkim guidance files located at https://github.com/microsoft/DevSkim/tree/main/guidance.
 ### Description
 A longer description of the purpose of the rule
 ### Recommendation

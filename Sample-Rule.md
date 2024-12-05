@@ -54,7 +54,7 @@ The rule contains fix-it records, such as using the `htmlentities` function to p
   "fix_its": [
       {
           "name": "HTML Entity encode the data",
-          "type": "regex-replace",
+          "type": "RegexReplace",
           "_comment": "",
           "replacement": "htmlentities($1)",
           "pattern": {
@@ -68,7 +68,7 @@ The rule contains fix-it records, such as using the `htmlentities` function to p
       },
       {
           "name": "URL encode the data",
-          "type": "regex-replace",
+          "type": "RegexReplace",
           "_comment": "",
           "replacement": "rawurlencode($1)",
           "pattern": {

@@ -16,6 +16,16 @@ Lastly, patterns may define `fix_its` which contain logic to convert vulnerable 
 ## Additional Authoring Documentation
 Additional rule authoring documentation is available in the [Application Inspector wiki](https://github.com/microsoft/ApplicationInspector/wiki/3.-Understanding-Rules). The format used is nearly identical other than additional DevSkim features like fixes.
 
+## DevSkim Specific Rule Features compared with Application Inspector
+### Fixes
+DevSkim rules can contain fixes that can be applied when pattern matches are detected either with the CLI `fix` command or the IDE extensions.
+
+### Rule Level Confidence
+DevSkim rules have a `Confidence` field at the `Rule` object level in addition to the `Confidence` values at the `Pattern` object level. It is not recommended to use this field for new rule authoring, and it may be removed in a future release as the `Confidence` value more closely maps to the `Pattern` level as there may be multiple patterns of varying `Confidence` within a single `Rule`.
+
+### Suppressions
+DevSkim rules can be suppressed via comments in source code.
+
 ## Default Rules
 
 The built in rules that are published with DevSkim can be found  [in the DevSkim repository](https://github.com/Microsoft/DevSkim/blob/main/rules/default). 
